@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Nirjhar Das | Backend Software Engineer</title>
+  <meta name="description" content="Nirjhar Das is a backend software engineer who builds reliable, scalable systems. See his projects, internship case study, and research.">
+  <meta property="og:title" content="Nirjhar Das | Backend Software Engineer">
+  <meta property="og:description" content="Backend software engineer who builds reliable, scalable systems.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f14">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== EDIT COLORS HERE ===== */
+    :root {
+      --bg: #0b0f14;
+      --bg-elev: #111821;
+      --border: #1f2a37;
+      --text: #e6edf3;
+      --muted: #8b98a8;
+      --accent: #5ee3b3;
+      --accent-dim: rgba(94, 227, 179, 0.12);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    p { margin: 0 0 14px; }
+    ul { padding-left: 0; margin: 0; list-style: none; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; }
+
+    /* Soft background glow */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(94,227,179,0.10), transparent 60%),
+        radial-gradient(700px 400px at 100% 0%, rgba(99,140,255,0.08), transparent 60%);
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: 340px 1fr; gap: 72px;
+    }
+    .sidebar {
+      position: sticky; top: 0; align-self: start;
+      height: 100vh; display: flex; flex-direction: column;
+      padding: 80px 0 48px;
+    }
+    .content { padding: 80px 0 64px; }
+
+    /* Sidebar */
+    .kicker { color: var(--accent); margin-bottom: 14px; }
+    .sidebar h1 { font-size: 2.4rem; font-weight: 700; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .headline { font-size: 1.1rem; font-weight: 500; margin: 0 0 14px; }
+    .summary { color: var(--muted); max-width: 300px; margin-bottom: 36px; }
+
+    .nav ul li { margin-bottom: 10px; }
+    .nav a {
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--muted); font-family: var(--mono); font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.12em;
+    }
+    .nav a::before {
+      content: ""; width: 24px; height: 1px; background: var(--muted);
+      transition: width 0.2s, background 0.2s;
+    }
+    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+    .nav a:hover::before, .nav a.active::before { width: 48px; background: var(--accent); }
+
+    .side-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-block; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text);
+      font-family: var(--mono); font-size: 0.78rem;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); background: var(--accent-dim); text-decoration: none; }
+    .pill.primary { background: var(--accent); color: #07110d; border-color: var(--accent); font-weight: 500; }
+    .pill.primary:hover { opacity: 0.9; }
+
+    /* Sections */
+    section { margin-bottom: 72px; }
+    section:last-of-type { margin-bottom: 0; }
+    h2 {
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent);
+      margin: 0 0 22px; display: flex; align-items: center; gap: 14px;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; line-height: 1.35; }
+    .lead { font-size: 1.05rem; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: 150px 1fr; row-gap: 16px; column-gap: 20px; align-items: start; margin: 0; }
+    .skills dt { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; padding-top: 5px; }
+    .skills dd { margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-family: var(--mono); font-size: 0.75rem;
+      padding: 3px 9px; border-radius: 4px;
+      background: var(--accent-dim); color: var(--accent);
+    }
+    .tag.soft { background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Experience / entries */
+    .entry {
+      display: grid; grid-template-columns: 120px 1fr; gap: 20px;
+      padding: 20px; margin: 0 -20px; border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .entry:hover { background: var(--bg-elev); }
+    .entry .when { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; padding-top: 5px; line-height: 1.5; }
+    .entry .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .entry ul li { position: relative; padding-left: 18px; margin-bottom: 10px; color: var(--muted); }
+    .entry ul li::before { content: "\25B9"; position: absolute; left: 0; color: var(--accent); }
+    .entry ul li strong { color: var(--text); font-weight: 600; }
+    .entry .note { font-size: 0.88rem; margin-top: 4px; }
+
+    /* Projects */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card {
+      position: relative;
+      display: flex; flex-direction: column; gap: 12px;
+      padding: 22px; border-radius: 12px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(94,227,179,0.4); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .card-head svg { flex: 0 0 auto; width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
+    .card:hover .card-head svg { stroke: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; flex: 1; }
+    .card .tags { margin-top: 2px; }
+    .card-link { position: absolute; inset: 0; border-radius: 12px; }
+
+    /* Contact */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
+    .small-links { font-size: 0.9rem; }
+    .small-links a { margin-right: 14px; }
+
+    footer { color: var(--muted); font-size: 0.82rem; font-family: var(--mono); margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; gap: 0; }
+      .sidebar { position: static; height: auto; padding: 56px 0 24px; }
+      .nav { display: none; }
+      .side-links { margin-top: 0; }
+      .content { padding-top: 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr; row-gap: 6px; }
+      .skills dd { margin-bottom: 10px; }
+      .entry { grid-template-columns: 1fr; gap: 6px; margin: 0; padding: 16px 0; }
+      .entry:hover { background: transparent; }
+      .sidebar h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR: edit name, headline, summary, links ===== -->
+  <aside class="sidebar">
+    <div class="kicker mono">// backend engineer &middot; dhaka, bd</div>
+    <h1>Nirjhar Das</h1>
+    <p class="headline">Backend Software Engineer</p>
+    <p class="summary">I build the behind-the-scenes systems that keep apps fast, reliable, and easy to grow.</p>
+
+    <nav class="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="side-links">
+      <a class="pill primary" href="https://github.com/nirjharff2" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://linkedin.com/in/nirjhar-neer" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="mailto:nirjharff2@gmail.com">Email</a>
+      <!-- RESUME: put your PDF in this folder and name it resume.pdf (or change the link) -->
+      <a class="pill" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="content">
+
+    <section id="about">
+      <h2>About</h2>
+      <p class="lead">I'm a computer science graduate based in Dhaka, Bangladesh. I focus on the backend, the part of an app that stores data, handles orders, and makes sure everything works when many people use it at once.</p>
+      <p class="muted">I mostly write Go and Java, and I also work with React on the front end. I like microservices, which means splitting a big application into smaller parts that can be built, updated, and fixed on their own.</p>
+      <p class="muted">I care about systems that are fast, dependable, and easy to understand. I enjoy clear APIs, clean code, and solving hard problems step by step.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd class="tags"><span class="tag">Go</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Bash</span></dd>
+
+        <dt>Backend &amp; web</dt>
+        <dd class="tags"><span class="tag">Spring Boot</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">gRPC</span><span class="tag">WebSockets</span><span class="tag">React</span><span class="tag">Next.js</span></dd>
+
+        <dt>Data &amp; messaging</dt>
+        <dd class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">Kafka</span></dd>
+
+        <dt>Design</dt>
+        <dd class="tags"><span class="tag">Microservices</span><span class="tag">Domain-Driven Design</span><span class="tag">Event-driven systems</span><span class="tag">Saga pattern</span><span class="tag">Design patterns</span></dd>
+
+        <dt>Cloud &amp; delivery</dt>
+        <dd class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">GitHub Actions</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Linux</span><span class="tag">Git</span></dd>
+
+        <dt>Familiar with</dt>
+        <dd class="tags"><span class="tag soft">Kubernetes</span><span class="tag soft">Helm</span><span class="tag soft">Terraform</span><span class="tag soft">Ansible</span><span class="tag soft">Jenkins</span><span class="tag soft">AWS Lambda</span><span class="tag soft">DynamoDB</span><span class="tag soft">AWS WAF</span></dd>
+      </dl>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="when">Jul 2026 &mdash;<br>Present</div>
+        <div>
+          <h3>Backend Architecture &amp; Engineering Intern</h3>
+          <div class="meta">Shop ONline New York (SONNY), operated by TONY, LLC &middot; Remote &middot; <a href="https://shoponlinenewyork.com/" target="_blank" rel="noopener">shoponlinenewyork.com</a></div>
+          <p class="muted">An online home-decor store had grown into one large application that was hard to change safely. My job was to work out how to split it into smaller, independent services without taking the shop offline.</p>
+          <ul>
+            <li><strong>Mapped the whole system.</strong> Reviewed a large Java application with about 200 endpoints and grouped it into 11 business areas, such as orders and products. Wrote a step-by-step migration plan for five teams.</li>
+            <li><strong>Found the real challenge.</strong> Few services talked to each other, but 22 of 59 data relationships crossed business areas. The hard part was untangling shared data, not rewriting the APIs.</li>
+            <li><strong>Flagged risks early.</strong> Found an order flow that tied four business areas into one fragile step, two live versions of orders, and no tests covering order placement.</li>
+            <li><strong>Planned a safe, gradual move.</strong> Designed a way to keep data consistent across separate services, and a nine-phase roadmap that moves pieces out one at a time with no downtime.</li>
+          </ul>
+          <p class="muted note">Client details are kept private. This is a summary of the problem, my approach, and the result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Distributed Contest Management System</h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>A judging system for programming contests that runs on a local network and keeps working even if a computer drops out.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">gRPC</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span><span class="tag">TCP/UDP</span><span class="tag">mDNS</span></div>
+          <a class="card-link" href="https://github.com/nirjharff2/distributed-contest-management-system" target="_blank" rel="noopener" aria-label="View Distributed Contest Management System on GitHub"></a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>E-commerce Microservices System</h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>An online-store backend split into separate user, order, and notification services that talk through messages, so one can fail without breaking the others.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">Docker</span></div>
+          <a class="card-link" href="https://github.com/nirjharff2/Distributed-Delivery-Logistics-Platform" target="_blank" rel="noopener" aria-label="View E-commerce Microservices System on GitHub"></a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>B2B2C Multi-Tenant Platform</h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>One shared platform that serves many businesses at once. It cut setup time from 3 hours to 15 minutes and deployments from 2 days to 10 minutes.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">CI/CD</span></div>
+          <a class="card-link" href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform/" target="_blank" rel="noopener" aria-label="View B2B2C Multi-Tenant Platform on GitHub"></a>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>Order Placement Microservice</h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </div>
+          <p>A service that takes orders and makes sure an "order created" message is never sent if saving the order failed.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">RabbitMQ</span><span class="tag">Swagger</span><span class="tag">Docker</span></div>
+          <a class="card-link" href="https://github.com/nirjharff2/Order-placement-microservice" target="_blank" rel="noopener" aria-label="View Order Placement Microservice on GitHub"></a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <div class="entry">
+        <div class="when">Ongoing</div>
+        <div>
+          <h3>Fair reviewer assignment for academic conferences</h3>
+          <div class="meta">Supervised by Dr. Saiful Azad, PhD, with co-supervisor Kazi Hasnayeen Emad</div>
+          <p class="muted">When a conference receives many papers, someone has to match each one to the right expert reviewers. Doing this by hand is slow, and some reviewers end up with too much work.</p>
+          <p class="muted">I built a system that reads papers and reviewer profiles, scores how well each reviewer fits each paper, and then picks assignments that balance quality against each reviewer's workload. I tested it on a real, private conference dataset of 130 papers and 58 reviewers. In early results, it cut manual assignment time by about 60%. I am still validating these results.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FASTopic</span><span class="tag">Integer linear programming</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">2021 &mdash; 2026</div>
+        <div>
+          <h3>BSc in Computer Science &amp; Engineering</h3>
+          <div class="meta">Green University of Bangladesh</div>
+          <p class="muted">Focus areas: data structures, algorithms, object-oriented design, clean code, and software engineering practices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="lead">I'd love to hear from you, whether it's about a role, a project, or just a chat about backend systems. Send me a message and I'll get back to you.</p>
+      <div class="contact-links">
+        <a class="pill primary" href="mailto:nirjharff2@gmail.com">nirjharff2@gmail.com</a>
+        <a class="pill" href="https://github.com/nirjharff2" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://linkedin.com/in/nirjhar-neer" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="small-links muted">
+        Problem-solving profiles:
+        <a href="https://leetcode.com/u/nirjharff" target="_blank" rel="noopener">LeetCode</a>
+        <a href="https://codeforces.com/nirjharff2" target="_blank" rel="noopener">Codeforces</a>
+        <a href="https://cses.fi/user/250388" target="_blank" rel="noopener">CSES</a>
+      </p>
+    </section>
+
+    <footer>&copy; Nirjhar Das &middot; Dhaka, Bangladesh</footer>
+  </main>
+
+</div>
+
+<script>
+  // Highlight the sidebar link for the section currently in view
+  (function () {
+    var links = document.querySelectorAll('.nav a');
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s) io.observe(s);
+    });
+  })();
+</script>
+
+</body>
+</html>
