@@ -1,376 +1,415 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Nirjhar Das | Backend Software Engineer</title>
-  <meta name="description" content="Nirjhar Das is a backend software engineer who builds reliable, scalable systems. See his projects, internship case study, and research.">
-  <meta property="og:title" content="Nirjhar Das | Backend Software Engineer">
-  <meta property="og:description" content="Backend software engineer who builds reliable, scalable systems.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0b0f14">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <style>
-    /* ===== EDIT COLORS HERE ===== */
-    :root {
-      --bg: #0b0f14;
-      --bg-elev: #111821;
-      --border: #1f2a37;
-      --text: #e6edf3;
-      --muted: #8b98a8;
-      --accent: #5ee3b3;
-      --accent-dim: rgba(94, 227, 179, 0.12);
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.65;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    p { margin: 0 0 14px; }
-    ul { padding-left: 0; margin: 0; list-style: none; }
-    .muted { color: var(--muted); }
-    .mono { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em; }
-
-    /* Soft background glow */
-    body::before {
-      content: "";
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(900px 500px at 10% -10%, rgba(94,227,179,0.10), transparent 60%),
-        radial-gradient(700px 400px at 100% 0%, rgba(99,140,255,0.08), transparent 60%);
-    }
-
-    /* Layout */
-    .layout {
-      max-width: 1120px; margin: 0 auto; padding: 0 24px;
-      display: grid; grid-template-columns: 340px 1fr; gap: 72px;
-    }
-    .sidebar {
-      position: sticky; top: 0; align-self: start;
-      height: 100vh; display: flex; flex-direction: column;
-      padding: 80px 0 48px;
-    }
-    .content { padding: 80px 0 64px; }
-
-    /* Sidebar */
-    .kicker { color: var(--accent); margin-bottom: 14px; }
-    .sidebar h1 { font-size: 2.4rem; font-weight: 700; line-height: 1.1; margin: 0 0 10px; letter-spacing: -0.02em; }
-    .headline { font-size: 1.1rem; font-weight: 500; margin: 0 0 14px; }
-    .summary { color: var(--muted); max-width: 300px; margin-bottom: 36px; }
-
-    .nav ul li { margin-bottom: 10px; }
-    .nav a {
-      display: inline-flex; align-items: center; gap: 12px;
-      color: var(--muted); font-family: var(--mono); font-size: 0.78rem;
-      text-transform: uppercase; letter-spacing: 0.12em;
-    }
-    .nav a::before {
-      content: ""; width: 24px; height: 1px; background: var(--muted);
-      transition: width 0.2s, background 0.2s;
-    }
-    .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
-    .nav a:hover::before, .nav a.active::before { width: 48px; background: var(--accent); }
-
-    .side-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      display: inline-block; padding: 7px 14px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--text);
-      font-family: var(--mono); font-size: 0.78rem;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .pill:hover { border-color: var(--accent); background: var(--accent-dim); text-decoration: none; }
-    .pill.primary { background: var(--accent); color: #07110d; border-color: var(--accent); font-weight: 500; }
-    .pill.primary:hover { opacity: 0.9; }
-
-    /* Sections */
-    section { margin-bottom: 72px; }
-    section:last-of-type { margin-bottom: 0; }
-    h2 {
-      font-family: var(--mono); font-size: 0.78rem; font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent);
-      margin: 0 0 22px; display: flex; align-items: center; gap: 14px;
-    }
-    h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
-    h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; line-height: 1.35; }
-    .lead { font-size: 1.05rem; }
-
-    /* Skills */
-    .skills { display: grid; grid-template-columns: 150px 1fr; row-gap: 16px; column-gap: 20px; align-items: start; margin: 0; }
-    .skills dt { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; padding-top: 5px; }
-    .skills dd { margin: 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-family: var(--mono); font-size: 0.75rem;
-      padding: 3px 9px; border-radius: 4px;
-      background: var(--accent-dim); color: var(--accent);
-    }
-    .tag.soft { background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border); }
-
-    /* Experience / entries */
-    .entry {
-      display: grid; grid-template-columns: 120px 1fr; gap: 20px;
-      padding: 20px; margin: 0 -20px; border-radius: 10px;
-      transition: background 0.15s;
-    }
-    .entry:hover { background: var(--bg-elev); }
-    .entry .when { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; padding-top: 5px; line-height: 1.5; }
-    .entry .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .entry ul li { position: relative; padding-left: 18px; margin-bottom: 10px; color: var(--muted); }
-    .entry ul li::before { content: "\25B9"; position: absolute; left: 0; color: var(--accent); }
-    .entry ul li strong { color: var(--text); font-weight: 600; }
-    .entry .note { font-size: 0.88rem; margin-top: 4px; }
-
-    /* Projects */
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .card {
-      position: relative;
-      display: flex; flex-direction: column; gap: 12px;
-      padding: 22px; border-radius: 12px;
-      background: var(--bg-elev); border: 1px solid var(--border);
-      transition: transform 0.15s, border-color 0.15s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: rgba(94,227,179,0.4); }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .card-head svg { flex: 0 0 auto; width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
-    .card:hover .card-head svg { stroke: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.95rem; margin: 0; flex: 1; }
-    .card .tags { margin-top: 2px; }
-    .card-link { position: absolute; inset: 0; border-radius: 12px; }
-
-    /* Contact */
-    .contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
-    .small-links { font-size: 0.9rem; }
-    .small-links a { margin-right: 14px; }
-
-    footer { color: var(--muted); font-size: 0.82rem; font-family: var(--mono); margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border); }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; gap: 0; }
-      .sidebar { position: static; height: auto; padding: 56px 0 24px; }
-      .nav { display: none; }
-      .side-links { margin-top: 0; }
-      .content { padding-top: 32px; }
-      .grid { grid-template-columns: 1fr; }
-      .skills { grid-template-columns: 1fr; row-gap: 6px; }
-      .skills dd { margin-bottom: 10px; }
-      .entry { grid-template-columns: 1fr; gap: 6px; margin: 0; padding: 16px 0; }
-      .entry:hover { background: transparent; }
-      .sidebar h1 { font-size: 2rem; }
-    }
-  </style>
-</head>
-<body>
-
-<div class="layout">
-
-  <!-- ===== SIDEBAR: edit name, headline, summary, links ===== -->
-  <aside class="sidebar">
-    <div class="kicker mono">// backend engineer &middot; dhaka, bd</div>
-    <h1>Nirjhar Das</h1>
-    <p class="headline">Backend Software Engineer</p>
-    <p class="summary">I build the behind-the-scenes systems that keep apps fast, reliable, and easy to grow.</p>
-
-    <nav class="nav" aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-
-    <div class="side-links">
-      <a class="pill primary" href="https://github.com/nirjharff2" target="_blank" rel="noopener">GitHub</a>
-      <a class="pill" href="https://linkedin.com/in/nirjhar-neer" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="pill" href="mailto:nirjharff2@gmail.com">Email</a>
-      <!-- RESUME: put your PDF in this folder and name it resume.pdf (or change the link) -->
-      <a class="pill" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
-  </aside>
-
-  <!-- ===== MAIN CONTENT ===== -->
-  <main class="content">
-
-    <section id="about">
-      <h2>About</h2>
-      <p class="lead">I'm a computer science graduate based in Dhaka, Bangladesh. I focus on the backend, the part of an app that stores data, handles orders, and makes sure everything works when many people use it at once.</p>
-      <p class="muted">I mostly write Go and Java, and I also work with React on the front end. I like microservices, which means splitting a big application into smaller parts that can be built, updated, and fixed on their own.</p>
-      <p class="muted">I care about systems that are fast, dependable, and easy to understand. I enjoy clear APIs, clean code, and solving hard problems step by step.</p>
-    </section>
-
-    <section id="skills">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <dt>Languages</dt>
-        <dd class="tags"><span class="tag">Go</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Bash</span></dd>
-
-        <dt>Backend &amp; web</dt>
-        <dd class="tags"><span class="tag">Spring Boot</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">gRPC</span><span class="tag">WebSockets</span><span class="tag">React</span><span class="tag">Next.js</span></dd>
-
-        <dt>Data &amp; messaging</dt>
-        <dd class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">Kafka</span></dd>
-
-        <dt>Design</dt>
-        <dd class="tags"><span class="tag">Microservices</span><span class="tag">Domain-Driven Design</span><span class="tag">Event-driven systems</span><span class="tag">Saga pattern</span><span class="tag">Design patterns</span></dd>
-
-        <dt>Cloud &amp; delivery</dt>
-        <dd class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">GitHub Actions</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Linux</span><span class="tag">Git</span></dd>
-
-        <dt>Familiar with</dt>
-        <dd class="tags"><span class="tag soft">Kubernetes</span><span class="tag soft">Helm</span><span class="tag soft">Terraform</span><span class="tag soft">Ansible</span><span class="tag soft">Jenkins</span><span class="tag soft">AWS Lambda</span><span class="tag soft">DynamoDB</span><span class="tag soft">AWS WAF</span></dd>
-      </dl>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="entry">
-        <div class="when">Jul 2026 &mdash;<br>Present</div>
-        <div>
-          <h3>Backend Architecture &amp; Engineering Intern</h3>
-          <div class="meta">Shop ONline New York (SONNY), operated by TONY, LLC &middot; Remote &middot; <a href="https://shoponlinenewyork.com/" target="_blank" rel="noopener">shoponlinenewyork.com</a></div>
-          <p class="muted">An online home-decor store had grown into one large application that was hard to change safely. My job was to work out how to split it into smaller, independent services without taking the shop offline.</p>
-          <ul>
-            <li><strong>Mapped the whole system.</strong> Reviewed a large Java application with about 200 endpoints and grouped it into 11 business areas, such as orders and products. Wrote a step-by-step migration plan for five teams.</li>
-            <li><strong>Found the real challenge.</strong> Few services talked to each other, but 22 of 59 data relationships crossed business areas. The hard part was untangling shared data, not rewriting the APIs.</li>
-            <li><strong>Flagged risks early.</strong> Found an order flow that tied four business areas into one fragile step, two live versions of orders, and no tests covering order placement.</li>
-            <li><strong>Planned a safe, gradual move.</strong> Designed a way to keep data consistent across separate services, and a nine-phase roadmap that moves pieces out one at a time with no downtime.</li>
-          </ul>
-          <p class="muted note">Client details are kept private. This is a summary of the problem, my approach, and the result.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nirjhar Das — Backend Engineer &amp; Researcher</title>
+    <meta
+      name="description"
+      content="Explore Nirjhar Das’s backend engineering projects in Go, Java and Python, a compiler for Bangla, and his thesis on reliable reviewer assignment."
+    />
+    <meta name="theme-color" content="#060607" />
+    <link rel="canonical" href="https://nirjharff2.github.io/my-portfolio/" />
+    <meta property="og:title" content="Nirjhar Das — Backend Engineer &amp; Researcher" />
+    <meta
+      property="og:description"
+      content="Distributed systems, developer tools, and research on matching papers with expert reviewers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Nirjhar Das, Backend Engineer and Researcher, beside a knot of glowing orange filaments."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/solar.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+      <symbol id="monogram" viewBox="0 0 56 32">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M0 30V2h7.5l12 16V2H27v28h-7.5l-12-16v16zm30 0v-7h6a7 7 0 1 0 0-14h-6V2h6a14 14 0 1 1 0 28Z"
+        />
+        <circle cx="52.5" cy="26.9" r="3.1" stroke="none" fill="var(--accent)" />
+      </symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M12 .75a11.53 11.53 0 0 0-3.65 22.46c.58.1.79-.25.79-.55v-2.2c-3.21.69-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.18 1.18A11.02 11.02 0 0 1 12 6.24c.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.6.24 2.77.12 3.06a4.44 4.44 0 0 1 1.18 3.1c0 4.44-2.7 5.41-5.27 5.7.41.36.78 1.07.78 2.15v3.2c0 .31.21.66.79.55A11.53 11.53 0 0 0 12 .75Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill-rule="evenodd"
+          fill="currentColor"
+          stroke="none"
+          d="M3.55 1.6h16.9a1.95 1.95 0 0 1 1.95 1.95v16.9a1.95 1.95 0 0 1-1.95 1.95H3.55a1.95 1.95 0 0 1-1.95-1.95V3.55A1.95 1.95 0 0 1 3.55 1.6ZM5 9h3v10H5ZM6.5 4a1.76 1.76 0 1 0 0 3.52A1.76 1.76 0 0 0 6.5 4Zm3.86 5h2.95v1.37h.04c.41-.78 1.41-1.61 2.92-1.61 3.12 0 3.69 2.05 3.69 4.73V19h-3.08v-4.88c0-1.16-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V19h-3.01Z"
+        />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="3" />
+        <path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header class="masthead">
+      <div class="wrap nav-row">
+        <a class="logo" href="#home" aria-label="Nirjhar Das — Home"
+          ><svg><use href="#monogram" /></svg
+        ></a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="nav-end">
+          <a class="talk pill" href="#contact"
+            >Let’s talk <svg><use href="#external" /></svg
+          ></a>
+          <button
+            class="menu-toggle circle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <span></span><span></span>
+          </button>
         </div>
       </div>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Distributed Contest Management System</h3>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </header>
+    <main>
+      <section class="hero" id="home" aria-labelledby="name">
+        <div class="sky" aria-hidden="true">
+          <div class="art">
+            <img
+              class="active"
+              alt=""
+              src="assets/solar.webp"
+              width="1650"
+              height="1650"
+              fetchpriority="high"
+            />
+            <img alt="" src="assets/polar.webp" width="1650" height="1650" fetchpriority="low" />
+            <img alt="" src="assets/dawn.webp" width="1650" height="1650" fetchpriority="low" />
           </div>
-          <p>A judging system for programming contests that runs on a local network and keeps working even if a computer drops out.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">gRPC</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span><span class="tag">TCP/UDP</span><span class="tag">mDNS</span></div>
-          <a class="card-link" href="https://github.com/nirjharff2/distributed-contest-management-system" target="_blank" rel="noopener" aria-label="View Distributed Contest Management System on GitHub"></a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>E-commerce Microservices System</h3>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </div>
-          <p>An online-store backend split into separate user, order, and notification services that talk through messages, so one can fail without breaking the others.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">RabbitMQ</span><span class="tag">Docker</span></div>
-          <a class="card-link" href="https://github.com/nirjharff2/Distributed-Delivery-Logistics-Platform" target="_blank" rel="noopener" aria-label="View E-commerce Microservices System on GitHub"></a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>B2B2C Multi-Tenant Platform</h3>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </div>
-          <p>One shared platform that serves many businesses at once. It cut setup time from 3 hours to 15 minutes and deployments from 2 days to 10 minutes.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">RabbitMQ</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">CI/CD</span></div>
-          <a class="card-link" href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform/" target="_blank" rel="noopener" aria-label="View B2B2C Multi-Tenant Platform on GitHub"></a>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>Order Placement Microservice</h3>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </div>
-          <p>A service that takes orders and makes sure an "order created" message is never sent if saving the order failed.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">RabbitMQ</span><span class="tag">Swagger</span><span class="tag">Docker</span></div>
-          <a class="card-link" href="https://github.com/nirjharff2/Order-placement-microservice" target="_blank" rel="noopener" aria-label="View Order Placement Microservice on GitHub"></a>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="research">
-      <h2>Research</h2>
-      <div class="entry">
-        <div class="when">Ongoing</div>
-        <div>
-          <h3>Fair reviewer assignment for academic conferences</h3>
-          <div class="meta">Supervised by Dr. Saiful Azad, PhD, with co-supervisor Kazi Hasnayeen Emad</div>
-          <p class="muted">When a conference receives many papers, someone has to match each one to the right expert reviewers. Doing this by hand is slow, and some reviewers end up with too much work.</p>
-          <p class="muted">I built a system that reads papers and reviewer profiles, scores how well each reviewer fits each paper, and then picks assignments that balance quality against each reviewer's workload. I tested it on a real, private conference dataset of 130 papers and 58 reviewers. In early results, it cut manual assignment time by about 60%. I am still validating these results.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">FASTopic</span><span class="tag">Integer linear programming</span></div>
+          <canvas id="sparks"></canvas>
         </div>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="entry">
-        <div class="when">2021 &mdash; 2026</div>
-        <div>
-          <h3>BSc in Computer Science &amp; Engineering</h3>
-          <div class="meta">Green University of Bangladesh</div>
-          <p class="muted">Focus areas: data structures, algorithms, object-oriented design, clean code, and software engineering practices.</p>
+        <div class="wrap hero-body">
+          <div class="intro">
+            <div class="status mono"><span></span>Available for work</div>
+            <h1 id="name">Nirjhar Das<span aria-hidden="true"></span></h1>
+            <p class="role">Backend Engineer <span>&amp;</span> Researcher</p>
+            <p class="bio">
+              I build distributed systems in Go and Java. I study how to match papers with the right
+              reviewers.
+            </p>
+            <div class="actions">
+              <a class="pill primary" href="#projects"
+                >View projects <svg class="down"><use href="#arrow" /></svg
+              ></a>
+              <a class="pill resume" href="resume.pdf" download="Nirjhar-Das-Resume.pdf"
+                ><svg><use href="#download" /></svg> Résumé</a
+              >
+            </div>
+          </div>
         </div>
+        <div class="wrap hero-bottom">
+          <div class="social">
+            <a href="https://github.com/nirjharff2" aria-label="GitHub" target="_blank" rel="noopener"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/nirjhar-neer/"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener"
+              ><svg><use href="#linkedin" /></svg
+            ></a>
+            <a href="mailto:nirjharff2@gmail.com" aria-label="Email Nirjhar"
+              ><svg><use href="#mail" /></svg
+            ></a>
+          </div>
+          <a class="scroll mono" href="#projects"
+            ><svg class="down"><use href="#arrow" /></svg> Scroll to explore</a
+          >
+          <div class="gallery" role="group" aria-label="Change artwork">
+            <div class="counter mono" aria-live="polite" aria-atomic="true">
+              <span class="sr" id="piece">Solar knot, artwork</span><span id="current">01</span
+              ><span class="track"><i></i></span><span class="sr">of</span>03
+            </div>
+            <button class="circle prev" aria-label="Previous artwork">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button class="circle next" aria-label="Next artwork">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="projects" aria-labelledby="projects-heading">
+        <div class="section-top">
+          <h2 id="projects-heading">Selected projects<span>.</span></h2>
+          <a class="link" href="https://github.com/nirjharff2?tab=repositories" target="_blank" rel="noopener"
+            >All repositories <svg><use href="#external" /></svg
+          ></a>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="cover">
+              <img width="1280" height="620" loading="lazy" src="assets/marigold.webp" alt="" />
+            </div>
+            <div class="heading">
+              <h3>
+                <a href="https://github.com/nirjharff2/marigold" target="_blank" rel="noopener"
+                  >Marigold<span class="sr"> on GitHub</span></a
+                >
+              </h3>
+              <svg><use href="#external" /></svg>
+            </div>
+            <p>
+              I’m building a wedding invitation studio that handles Bangla and Latin text. The layout engine
+              keeps names, dates and venues separate from design edits.
+            </p>
+            <div class="stack"><span>Go</span><span>PostgreSQL</span><span>Text shaping</span></div>
+          </article>
+          <article class="project">
+            <div class="cover">
+              <img width="1280" height="620" loading="lazy" src="assets/services.webp" alt="" />
+            </div>
+            <div class="heading">
+              <h3>
+                <a
+                  href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform"
+                  target="_blank"
+                  rel="noopener"
+                  >Commerce microservices<span class="sr"> on GitHub</span></a
+                >
+              </h3>
+              <svg><use href="#external" /></svg>
+            </div>
+            <p>
+              I split user accounts, orders and notifications into three services. The order service saves
+              each purchase and sends an event so notifications can run separately.
+            </p>
+            <div class="stack">
+              <span>Go</span><span>RabbitMQ</span><span>Redis</span><span>PostgreSQL</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="cover">
+              <img width="1280" height="620" loading="lazy" src="assets/compiler.webp" alt="" />
+            </div>
+            <div class="heading">
+              <h3>
+                <a href="https://github.com/nirjharff2/Compiler-design" target="_blank" rel="noopener"
+                  >Bangla compiler<span class="sr"> on GitHub</span></a
+                >
+              </h3>
+              <svg><use href="#external" /></svg>
+            </div>
+            <p>
+              What if you could write a whole program in Bangla? I built a compiler that accepts Bangla
+              keywords and variables, generates machine code and prints Bangla numerals.
+            </p>
+            <div class="stack"><span>C++</span><span>Flex</span><span>Bison</span><span>LLVM</span></div>
+          </article>
+          <article class="project">
+            <div class="cover">
+              <img width="1280" height="620" loading="lazy" src="assets/contest.webp" alt="" />
+            </div>
+            <div class="heading">
+              <h3>
+                <a
+                  href="https://github.com/nirjharff2/distributed-contest-management-system"
+                  target="_blank"
+                  rel="noopener"
+                  >Distributed contest system<span class="sr"> on GitHub</span></a
+                >
+              </h3>
+              <svg><use href="#external" /></svg>
+            </div>
+            <p>
+              I built a programming contest system for a university network. Teams submit code from their
+              workstations and watch the leaderboard update as results come in.
+            </p>
+            <div class="stack">
+              <span>Python</span><span>FastAPI</span><span>WebSockets</span><span>SQLite</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section research" id="research" aria-labelledby="thesis-heading">
+        <div class="wrap">
+          <div class="section-top">
+            <h2 id="thesis-heading">Research<span>.</span></h2>
+            <span class="mono">BSc thesis &nbsp; / &nbsp; Nov 2026</span>
+          </div>
+          <div class="thesis">
+            <div class="question">
+              <h3>Who should review a paper when the model keeps changing its mind?</h3>
+              <p>
+                Ask a language model about the same paper twice and it may name different fields. In my
+                thesis, nearly half the reviewer matches changed between individual runs when I used domain
+                scores alone.
+              </p>
+              <p>
+                I used topic modeling to identify 19 research domains in reviewers’ publications and sampled
+                each paper’s profile ten times. Averaging the scores kept more matches stable. Optimizing for
+                the worst run protected match quality, but took longer.
+              </p>
+            </div>
+            <figure class="results">
+              <figcaption>How many reviewer matches stayed the same?</figcaption>
+              <p>Share of reviewer–paper pairs retained between runs, using domain scores alone.</p>
+              <div class="chart">
+                <div class="bar" style="--value: 54.4%">
+                  <span>Single run</span><strong>54.4%</strong><i></i>
+                </div>
+                <div class="bar" style="--value: 63%">
+                  <span>Average score</span><strong>63.0%</strong><i></i>
+                </div>
+                <div class="bar" style="--value: 58.9%">
+                  <span>Robust max–min</span><strong>58.9%</strong><i></i>
+                </div>
+                <div class="bar" style="--value: 63.2%">
+                  <span>Bertsimas–Sim (Γ = 20)</span><strong>63.2%</strong><i></i>
+                </div>
+              </div>
+              <div class="chart-labels mono">
+                <span>463 papers</span><span>58 reviewers</span><span>1,389 pairs</span>
+              </div>
+            </figure>
+          </div>
+          <details class="methods">
+            <summary>Thesis details and results<span aria-hidden="true"></span></summary>
+            <div class="method-grid">
+              <div>
+                <h4>
+                  Uncertainty-Aware Reviewer Assignment via Learned Research Domains and Robust Optimization
+                </h4>
+                <p>Green University of Bangladesh<br />Supervised by Prof. Dr. Md. Saiful Azad</p>
+              </div>
+              <div>
+                <h4>Method</h4>
+                <p>
+                  I used FASTopic and K-means to build profiles from each reviewer’s publications. I then ran
+                  Qwen 2.5 7B ten times on the paper titles and abstracts. Each assignment had to give every
+                  paper three reviewers, cap each reviewer’s workload at 25 papers and exclude conflicts of
+                  interest.
+                </p>
+                <h4>Quality and speed</h4>
+                <p>
+                  Using domain scores alone, the robust solver raised worst-case match quality from 98.1% to
+                  99.1% of the nominal optimum. Solve time rose from 0.6 to 94 seconds. These tests used one
+                  dataset version, with ten model runs split into two groups of five for the stability
+                  comparison.
+                </p>
+                <h4>Text similarity</h4>
+                <p>
+                  Across ten dataset versions, averaging the three closest MiniLM publication matches gave a
+                  weighted Kendall-tau loss of 0.208, compared with 0.245 for mean-pooled SPECTER2. Lower is
+                  better. I tuned the number of matches on the evaluation data, so this estimate may be
+                  optimistic.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section wrap" id="about" aria-labelledby="about-heading">
+        <div class="section-top">
+          <h2 id="about-heading">About me<span>.</span></h2>
+          <a class="link" href="resume.pdf" target="_blank" rel="noopener"
+            >Open résumé <svg><use href="#external" /></svg
+          ></a>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I like tracing what happens after someone clicks a button.</p>
+            <p>
+              Take a checkout. Where does the order live? What happens if the confirmation email fails?
+              Questions like these drew me to backend engineering.
+            </p>
+            <p>I work mostly in Go and Java. For research and prototypes, I reach for Python.</p>
+            <div class="stack" id="skills">
+              <span>Go</span><span>Java</span><span>Python</span><span>Spring Boot</span
+              ><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>Docker</span
+              ><span>AWS</span>
+            </div>
+          </div>
+          <div class="timeline">
+            <div id="experience">
+              <div class="mono">Experience &nbsp; / &nbsp; 2026</div>
+              <h3>Shop Online New York</h3>
+              <strong>Backend Architecture &amp; Engineering Intern · Remote</strong>
+              <p>
+                I mapped roughly 200 Java endpoints to 11 business areas and traced the data they shared. I
+                used those dependencies to plan a nine-phase migration for five teams.
+              </p>
+            </div>
+            <div id="education">
+              <div class="mono">Education &nbsp; / &nbsp; 2021–2026</div>
+              <h3>Green University of Bangladesh</h3>
+              <strong>BSc in Computer Science &amp; Engineering</strong>
+              <p>My thesis brought together natural language processing, optimization and peer review.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="contact" aria-labelledby="contact-heading">
+        <div class="wrap">
+          <div class="status mono"><span></span>Available for work</div>
+          <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+          <div class="email">
+            <a href="mailto:nirjharff2@gmail.com"
+              >nirjharff2@gmail.com <svg><use href="#external" /></svg
+            ></a>
+            <button class="circle" id="copy-email" aria-label="Copy email address">
+              <svg><use href="#copy" /></svg>
+            </button>
+            <span role="status" id="notice"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Nirjhar Das</span>
+      <div>
+        <a href="https://github.com/nirjharff2" class="link" target="_blank" rel="noopener"
+          >GitHub <svg><use href="#external" /></svg
+        ></a>
+        <a href="https://www.linkedin.com/in/nirjhar-neer/" class="link" target="_blank" rel="noopener"
+          >LinkedIn <svg><use href="#external" /></svg
+        ></a>
+        <a href="https://leetcode.com/u/nirjharff/" class="link" target="_blank" rel="noopener"
+          >LeetCode <svg><use href="#external" /></svg
+        ></a>
       </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p class="lead">I'd love to hear from you, whether it's about a role, a project, or just a chat about backend systems. Send me a message and I'll get back to you.</p>
-      <div class="contact-links">
-        <a class="pill primary" href="mailto:nirjharff2@gmail.com">nirjharff2@gmail.com</a>
-        <a class="pill" href="https://github.com/nirjharff2" target="_blank" rel="noopener">GitHub</a>
-        <a class="pill" href="https://linkedin.com/in/nirjhar-neer" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-      <p class="small-links muted">
-        Problem-solving profiles:
-        <a href="https://leetcode.com/u/nirjharff" target="_blank" rel="noopener">LeetCode</a>
-        <a href="https://codeforces.com/nirjharff2" target="_blank" rel="noopener">Codeforces</a>
-        <a href="https://cses.fi/user/250388" target="_blank" rel="noopener">CSES</a>
-      </p>
-    </section>
-
-    <footer>&copy; Nirjhar Das &middot; Dhaka, Bangladesh</footer>
-  </main>
-
-</div>
-
-<script>
-  // Highlight the sidebar link for the section currently in view
-  (function () {
-    var links = document.querySelectorAll('.nav a');
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    links.forEach(function (a) {
-      var s = document.querySelector(a.getAttribute('href'));
-      if (s) io.observe(s);
-    });
-  })();
-</script>
-
-</body>
+      <a class="link" href="#home"
+        >Back to top <svg class="up"><use href="#arrow" /></svg
+      ></a>
+    </footer>
+  </body>
 </html>
