@@ -3,31 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nirjhar Das — Backend Engineer &amp; Researcher</title>
+    <title>Nirjhar Das — Go Backend Engineer</title>
     <meta
       name="description"
-      content="Explore Nirjhar Das’s backend engineering projects in Go, Java and Python, a compiler for Bangla, and his thesis on reliable reviewer assignment."
+      content="Nirjhar Das is a Go backend engineer based in Dhaka, Bangladesh. Explore his work on reliable APIs, PostgreSQL workers and reviewer assignment."
     />
     <meta name="theme-color" content="#060607" />
     <link rel="canonical" href="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:title" content="Nirjhar Das — Backend Engineer &amp; Researcher" />
+    <meta property="og:title" content="Nirjhar Das — Go Backend Engineer" />
     <meta
       property="og:description"
-      content="Distributed systems, developer tools, and research on matching papers with expert reviewers."
+      content="Go services at SmartSeed Tech, open-source projects, and research on assigning reviewers to papers."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=2" />
     <meta
       property="og:image:alt"
-      content="Nirjhar Das, Backend Engineer and Researcher, beside a knot of glowing orange filaments."
+      content="Nirjhar Das, Go Backend Engineer, beside a knot of glowing orange filaments."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/solar.webp" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="main.js"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script defer src="main.js?v=2"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -69,7 +69,7 @@
         <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
       </symbol>
     </svg>
-    <a class="skip" href="#projects">Skip to projects</a>
+    <a class="skip" href="#experience">Skip to experience</a>
     <header class="masthead">
       <div class="wrap nav-row">
         <a class="logo" href="#home" aria-label="Nirjhar Das — Home"
@@ -77,6 +77,7 @@
         ></a>
         <nav id="navigation" aria-label="Main">
           <a href="#home" aria-current="location">Home</a>
+          <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#research">Research</a>
           <a href="#about">About</a>
@@ -99,6 +100,56 @@
     <main>
       <section class="hero" id="home" aria-labelledby="name">
         <div class="sky" aria-hidden="true">
+          <div class="instrument">
+            <svg viewBox="0 0 800 800" class="dial">
+              <defs>
+                <linearGradient id="arc" x1="5%" y1="10%" x2="85%" y2="90%">
+                  <stop stop-color="currentColor" stop-opacity=".65" />
+                  <stop offset=".3" stop-color="currentColor" stop-opacity=".08" />
+                  <stop offset=".7" stop-color="currentColor" stop-opacity=".24" />
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".58" />
+                </linearGradient>
+                <g id="ticks" stroke-width="1.1">
+                  <path d="M400 25v10M400 765v10M25 400h10M765 400h10" />
+                </g>
+              </defs>
+              <circle cx="400" cy="400" r="370" stroke="url(#arc)" stroke-width=".75" />
+              <circle
+                cx="400"
+                cy="400"
+                r="349"
+                stroke="currentColor"
+                stroke-width=".6"
+                stroke-dasharray="1 7"
+                opacity=".51"
+              />
+              <circle
+                cx="400"
+                cy="400"
+                r="378"
+                stroke-width="5"
+                stroke-linecap="butt"
+                stroke-dasharray="1 8.896"
+                opacity=".24"
+              />
+              <g opacity=".65">
+                <use href="#ticks" />
+                <use href="#ticks" transform="rotate(30 400 400)" />
+                <use href="#ticks" transform="rotate(60 400 400)" />
+              </g>
+              <g class="orbit">
+                <path
+                  d="M400 30a370 370 0 0 1 174 43.5M400 770a370 370 0 0 1-174-43.5"
+                  stroke-width="1.2"
+                  opacity=".66"
+                />
+                <g class="glints">
+                  <circle cx="574" cy="73.5" r="3.4" />
+                  <circle cx="226" cy="726.5" r="3.4" />
+                </g>
+              </g>
+            </svg>
+          </div>
           <div class="art">
             <img
               class="active"
@@ -115,16 +166,18 @@
         </div>
         <div class="wrap hero-body">
           <div class="intro">
-            <div class="status mono"><span></span>Available for work</div>
+            <div class="status mono">
+              <span></span>Dhaka, Bangladesh <i></i> <time class="local-time">UTC+6</time>
+            </div>
             <h1 id="name">Nirjhar Das<span aria-hidden="true"></span></h1>
-            <p class="role">Backend Engineer <span>&amp;</span> Researcher</p>
+            <p class="role">Go Backend Engineer</p>
             <p class="bio">
-              I build distributed systems in Go and Java. I study how to match papers with the right
-              reviewers.
+              At <a href="#experience">SmartSeed Tech</a>, I build Go services that handle retries, recover
+              failed jobs, and protect sensitive data.
             </p>
             <div class="actions">
-              <a class="pill primary" href="#projects"
-                >View projects <svg class="down"><use href="#arrow" /></svg
+              <a class="pill primary" href="#experience"
+                >Explore my work <svg class="down"><use href="#arrow" /></svg
               ></a>
               <a class="pill resume" href="resume.pdf" download="Nirjhar-Das-Resume.pdf"
                 ><svg><use href="#download" /></svg> Résumé</a
@@ -148,10 +201,16 @@
               ><svg><use href="#mail" /></svg
             ></a>
           </div>
-          <a class="scroll mono" href="#projects"
+          <a class="scroll mono" href="#experience"
             ><svg class="down"><use href="#arrow" /></svg> Scroll to explore</a
           >
           <div class="gallery" role="group" aria-label="Change artwork">
+            <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+              <svg viewBox="0 0 24 24">
+                <path class="pause" d="M8 5v14m8-14v14" />
+                <path class="play" d="m7 5 11 7-11 7z" />
+              </svg>
+            </button>
             <div class="counter mono" aria-live="polite" aria-atomic="true">
               <span class="sr" id="piece">Solar knot, artwork</span><span id="current">01</span
               ><span class="track"><i></i></span><span class="sr">of</span>03
@@ -163,6 +222,128 @@
               <svg><use href="#arrow" /></svg>
             </button>
           </div>
+        </div>
+      </section>
+      <section class="section wrap" id="experience" aria-labelledby="experience-heading">
+        <div class="section-top">
+          <h2 id="experience-heading">Experience<span>.</span></h2>
+          <a class="link" href="resume.pdf" target="_blank" rel="noopener"
+            >View résumé <svg><use href="#external" /></svg
+          ></a>
+        </div>
+        <div class="outcomes" aria-label="Results at SmartSeed Tech">
+          <div>
+            <strong><span data-count="81">81</span><em>%</em></strong>
+            <p>Lower infrastructure costs</p>
+            <div class="mono">PHI Guard</div>
+          </div>
+          <div>
+            <strong><em>≈</em><span data-count="5">5</span><em> ms</em></strong>
+            <p>p95 latency for rule checks</p>
+            <div class="mono">PHI Guard</div>
+          </div>
+          <div>
+            <strong><span data-count="1072">1,072</span></strong>
+            <p>Automated tests for a 110-route API</p>
+            <div class="mono">ThriveMedix Scan</div>
+          </div>
+        </div>
+        <div class="roles">
+          <article class="job">
+            <div class="job-title">
+              <div class="mono">Oct 2026 – Present</div>
+              <h3>SmartSeed Tech</h3>
+              <p>Software Engineer</p>
+              <small>Connecticut, US · Remote</small>
+            </div>
+            <div class="cases">
+              <details open>
+                <summary>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5L12 2Z" />
+                    <path d="m8 12 2.5 2.5L16 9" />
+                  </svg>
+                  <span>PHI Guard</span><small>Latency &amp; cost</small><i></i>
+                </summary>
+                <p>
+                  I replaced language model calls that took 5–6 seconds with deterministic checks and a
+                  separate named entity recognition service. At the 95th percentile, the checks took about 5
+                  ms and the recognition service took at most 300 ms. Infrastructure costs fell by 81%.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="4" />
+                    <path d="M3 9h18M7 6h.1M10 6h.1M6 15h3l2-3 2 6 2-3h3" />
+                  </svg>
+                  <span>ThriveMedix Scan</span><small>API testing</small><i></i>
+                </summary>
+                <p>
+                  I rebuilt a client-approved website audit prototype with 110 API routes and 1,072 automated
+                  tests. I packaged the Go services and PostgreSQL database with Docker Compose so the team
+                  could run the stack together.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="5.5" rx="8" ry="3.5" />
+                    <path d="M4 5.5V18c0 5 16 5 16 0V5.5M4 12c0 5 16 5 16 0" />
+                  </svg>
+                  <span>SiteVault</span><small>Worker recovery</small><i></i>
+                </summary>
+                <p>
+                  I built an archive for JavaScript-rendered pages and their assets. Workers renew leases on a
+                  PostgreSQL queue so another worker can recover a stalled job. I added protections against
+                  server-side request forgery and integration tests for failure paths.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <svg viewBox="0 0 24 24">
+                    <rect x="5" y="3" width="14" height="18" rx="3" />
+                    <path d="M9 8h6M9 11h4m-4 4 2 2 4-4" />
+                  </svg>
+                  <span>Governance</span><small>Data consistency</small><i></i>
+                </summary>
+                <p>
+                  I made approval requests safe to retry without duplicating the write. Each database
+                  transaction saves the application state, the audit record and the outbox event together, so
+                  a failure rolls back all three.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <svg viewBox="0 0 24 24">
+                    <rect x="4" y="10" width="16" height="12" rx="3" />
+                    <path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2" />
+                  </svg>
+                  <span>LookMass</span><small>Access control</small><i></i>
+                </summary>
+                <p>
+                  I built sign-in and server-side sessions. I centralized authorization so each request
+                  follows the same rules for the user’s role, region, business and account status.
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-title">
+              <div class="mono">Jul 2026 – Oct 2026</div>
+              <h3>TONY, LLC</h3>
+              <p>Backend Architecture &amp; Engineering Intern</p>
+              <small>New York, US · Remote</small>
+            </div>
+            <div class="internship">
+              <h4>Shop Online New York (SONNY)</h4>
+              <p>
+                I reviewed around 200 Java and Spring Boot endpoints to understand how the store’s services
+                shared data. I found that 22 of 59 JPA relationships crossed business boundaries and
+                documented those dependencies in a peer-reviewed handover.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
       <section class="section wrap" id="projects" aria-labelledby="projects-heading">
@@ -186,87 +367,68 @@
               <svg><use href="#external" /></svg>
             </div>
             <p>
-              I’m building a wedding invitation studio that handles Bangla and Latin text. The layout engine
-              keeps names, dates and venues separate from design edits.
+              I built the document engine for an AI invitation studio. It protects names and dates, rejects
+              stale edits and wraps Bangla and Latin text without splitting character clusters. CI runs
+              automated tests and Go race checks.
             </p>
             <div class="stack"><span>Go</span><span>PostgreSQL</span><span>Text shaping</span></div>
           </article>
           <article class="project">
             <div class="cover">
-              <img width="1280" height="620" loading="lazy" src="assets/services.webp" alt="" />
+              <img width="1280" height="620" loading="lazy" src="assets/orders.webp" alt="" />
             </div>
             <div class="heading">
               <h3>
                 <a
-                  href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform"
+                  href="https://github.com/nirjharff2/Order-placement-microservice"
                   target="_blank"
                   rel="noopener"
-                  >Commerce microservices<span class="sr"> on GitHub</span></a
+                  >Order Placement Microservice<span class="sr"> on GitHub</span></a
                 >
               </h3>
               <svg><use href="#external" /></svg>
             </div>
             <p>
-              I split user accounts, orders and notifications into three services. The order service saves
-              each purchase and sends an event so notifications can run separately.
+              My order API verifies the buyer, records exact decimal amounts and publishes events to RabbitMQ.
+              I added request IDs, Prometheus metrics and readiness checks, then tested PostgreSQL queries
+              with Testcontainers.
             </p>
-            <div class="stack">
-              <span>Go</span><span>RabbitMQ</span><span>Redis</span><span>PostgreSQL</span>
-            </div>
-          </article>
-          <article class="project">
-            <div class="cover">
-              <img width="1280" height="620" loading="lazy" src="assets/compiler.webp" alt="" />
-            </div>
-            <div class="heading">
-              <h3>
-                <a href="https://github.com/nirjharff2/Compiler-design" target="_blank" rel="noopener"
-                  >Bangla compiler<span class="sr"> on GitHub</span></a
-                >
-              </h3>
-              <svg><use href="#external" /></svg>
-            </div>
-            <p>
-              What if you could write a whole program in Bangla? I built a compiler that accepts Bangla
-              keywords and variables, generates machine code and prints Bangla numerals.
-            </p>
-            <div class="stack"><span>C++</span><span>Flex</span><span>Bison</span><span>LLVM</span></div>
-          </article>
-          <article class="project">
-            <div class="cover">
-              <img width="1280" height="620" loading="lazy" src="assets/contest.webp" alt="" />
-            </div>
-            <div class="heading">
-              <h3>
-                <a
-                  href="https://github.com/nirjharff2/distributed-contest-management-system"
-                  target="_blank"
-                  rel="noopener"
-                  >Distributed contest system<span class="sr"> on GitHub</span></a
-                >
-              </h3>
-              <svg><use href="#external" /></svg>
-            </div>
-            <p>
-              I built a programming contest system for a university network. Teams submit code from their
-              workstations and watch the leaderboard update as results come in.
-            </p>
-            <div class="stack">
-              <span>Python</span><span>FastAPI</span><span>WebSockets</span><span>SQLite</span>
-            </div>
+            <div class="stack"><span>Go</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
           </article>
         </div>
+        <div class="archive">
+          <a href="https://github.com/nirjharff2/Compiler-design" target="_blank" rel="noopener"
+            ><img width="1280" height="620" loading="lazy" src="assets/compiler.webp" alt="" /><span
+              >Bangla compiler</span
+            ><small>C++ · Flex · Bison · LLVM</small><svg><use href="#external" /></svg
+          ></a>
+          <a
+            href="https://github.com/nirjharff2/distributed-contest-management-system"
+            target="_blank"
+            rel="noopener"
+            ><img width="1280" height="620" loading="lazy" src="assets/contest.webp" alt="" /><span
+              >Distributed contest system</span
+            ><small>Python · FastAPI · WebSockets</small><svg><use href="#external" /></svg
+          ></a>
+          <a
+            href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform"
+            target="_blank"
+            rel="noopener"
+            ><img width="1280" height="620" loading="lazy" src="assets/services.webp" alt="" /><span
+              >Commerce microservices</span
+            ><small>Go · Redis · RabbitMQ</small><svg><use href="#external" /></svg
+          ></a>
+        </div>
       </section>
-
       <section class="section research" id="research" aria-labelledby="thesis-heading">
         <div class="wrap">
           <div class="section-top">
             <h2 id="thesis-heading">Research<span>.</span></h2>
-            <span class="mono">BSc thesis &nbsp; / &nbsp; Nov 2026</span>
+            <span class="mono">BSc thesis defense &nbsp; / &nbsp; Nov 2026</span>
           </div>
           <div class="thesis">
             <div class="question">
-              <h3>Who should review a paper when the model keeps changing its mind?</h3>
+              <h3>How stable are reviewer assignments across model runs?</h3>
               <p>
                 Ask a language model about the same paper twice and it may name different fields. In my
                 thesis, nearly half the reviewer matches changed between individual runs when I used domain
@@ -274,14 +436,19 @@
               </p>
               <p>
                 I used topic modeling to identify 19 research domains in reviewers’ publications and sampled
-                each paper’s profile ten times. Averaging the scores kept more matches stable. Optimizing for
-                the worst run protected match quality, but took longer.
+                each paper’s profile ten times. Averaging the scores kept more matches stable. Adding text
+                similarity raised retention above 89% for all four assignment methods.
               </p>
             </div>
             <figure class="results">
               <figcaption>How many reviewer matches stayed the same?</figcaption>
-              <p>Share of reviewer–paper pairs retained between runs, using domain scores alone.</p>
-              <div class="chart">
+              <p>Share of paper–reviewer pairs retained across runs.</p>
+              <div class="score-switch" role="group" aria-label="Compare scoring methods" hidden>
+                <button type="button" aria-pressed="true">Domains only</button>
+                <button type="button" aria-pressed="false">Domains + text</button>
+              </div>
+              <div id="chart-note" role="status">Scores use the 19 learned research domains.</div>
+              <div class="chart" role="group" aria-label="Pairs retained">
                 <div class="bar" style="--value: 54.4%">
                   <span>Single run</span><strong>54.4%</strong><i></i>
                 </div>
@@ -346,41 +513,49 @@
         </div>
         <div class="about-grid">
           <div class="about-text">
-            <p>I like tracing what happens after someone clicks a button.</p>
+            <p>What happens if someone clicks “Place order” twice?</p>
             <p>
-              Take a checkout. Where does the order live? What happens if the confirmation email fails?
-              Questions like these drew me to backend engineering.
+              I design services so a second click can safely repeat the request. If a worker fails, another
+              can pick up the job. A request ID helps trace what happened from the API to the database.
             </p>
-            <p>I work mostly in Go and Java. For research and prototypes, I reach for Python.</p>
-            <div class="stack" id="skills">
-              <span>Go</span><span>Java</span><span>Python</span><span>Spring Boot</span
-              ><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span><span>Docker</span
-              ><span>AWS</span>
-            </div>
-          </div>
-          <div class="timeline">
-            <div id="experience">
-              <div class="mono">Experience &nbsp; / &nbsp; 2026</div>
-              <h3>Shop Online New York</h3>
-              <strong>Backend Architecture &amp; Engineering Intern · Remote</strong>
-              <p>
-                I mapped roughly 200 Java endpoints to 11 business areas and traced the data they shared. I
-                used those dependencies to plan a nine-phase migration for five teams.
-              </p>
-            </div>
+            <p>
+              I’m based in Dhaka, Bangladesh, and work remotely with SmartSeed Tech in Connecticut. I write Go
+              for backend services and use Python for research.
+            </p>
             <div id="education">
-              <div class="mono">Education &nbsp; / &nbsp; 2021–2026</div>
+              <div class="mono">Education &nbsp; / &nbsp; Jul 2021 – Aug 2026</div>
               <h3>Green University of Bangladesh</h3>
-              <strong>BSc in Computer Science &amp; Engineering</strong>
-              <p>My thesis brought together natural language processing, optimization and peer review.</p>
+              <p>BSc in Computer Science &amp; Engineering</p>
             </div>
           </div>
+          <dl id="skills" aria-label="Technical skills">
+            <div>
+              <dt>Languages</dt>
+              <dd>Go, SQL, Python</dd>
+            </div>
+            <div>
+              <dt>Backend engineering</dt>
+              <dd>REST APIs, background workers, idempotency, role-based access control (RBAC)</dd>
+            </div>
+            <div>
+              <dt>Data &amp; messaging</dt>
+              <dd>PostgreSQL, pgx, RabbitMQ, transactions, transactional outbox</dd>
+            </div>
+            <div>
+              <dt>Tools &amp; delivery</dt>
+              <dd>Docker, Docker Compose, GitHub Actions, Git, Linux</dd>
+            </div>
+            <div>
+              <dt>Testing &amp; monitoring</dt>
+              <dd>Unit and integration tests, Testcontainers, Go race detector, Prometheus</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       <section class="contact section" id="contact" aria-labelledby="contact-heading">
         <div class="wrap">
-          <div class="status mono"><span></span>Available for work</div>
+          <div class="status mono"><span></span>Get in touch</div>
           <h2 id="contact-heading">Let’s talk<span>.</span></h2>
           <div class="email">
             <a href="mailto:nirjharff2@gmail.com"

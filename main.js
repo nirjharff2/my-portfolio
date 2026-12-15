@@ -11,7 +11,11 @@ function setMenu(open) {
   nav.classList.toggle("open", open);
 }
 
-menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+menu.addEventListener("click", (event) => {
+  const open = !nav.classList.contains("open");
+  setMenu(open);
+  if (open && event.detail === 0) links[0].focus();
+});
 document.addEventListener("click", (event) => {
   if (!menu.contains(event.target)) setMenu(false);
 });
@@ -38,7 +42,7 @@ function positionHeader() {
 }
 addEventListener("scroll", positionHeader, { passive: true });
 addEventListener("resize", () => {
-  setMenu(false);
+  if (!matchMedia("(max-width: 740px)").matches) setMenu(false);
   positionHeader();
 });
 positionHeader();
@@ -70,6 +74,12 @@ const pieces = [
 ];
 const hero = $(".hero");
 const artwork = $(".art");
+const motion = $(".motion");
+let userPaused = false;
+motion.addEventListener("click", () => {
+  userPaused = !userPaused;
+  play();
+});
 const plates = [...artwork.querySelectorAll("img")];
 let current = 0;
 function selectArtwork(step) {
@@ -204,23 +214,31 @@ function animate(now) {
 }
 function play() {
   cancelAnimationFrame(frame);
+  motion.hidden = reduced.matches || !ctx;
+  motion.classList.toggle("paused", userPaused);
+  const label = userPaused ? "Play animation" : "Pause animation";
+  motion.setAttribute("aria-label", label);
+  motion.title = label;
+  hero.classList.toggle("paused", userPaused || !visible || document.hidden);
   if (reduced.matches) {
     artwork.style.transform = "";
     shiftX = shiftY = 0;
     draw();
-  } else if (ctx && visible && !document.hidden) {
+  } else if (ctx && visible && !userPaused && !document.hidden) {
     frame = requestAnimationFrame(animate);
   }
 }
 hero.addEventListener("pointermove", (event) => {
-  if (event.pointerType !== "mouse" || reduced.matches) return;
+  if (event.pointerType !== "mouse" || reduced.matches || userPaused) return;
   mouseX = (event.clientX / width - 0.5) * 20;
   mouseY = (event.clientY / height - 0.5) * 20;
 });
 hero.addEventListener("pointerleave", () => {
   mouseX = mouseY = 0;
 });
-new ResizeObserver(resize).observe(hero);
+const measure = new ResizeObserver(resize);
+measure.observe(hero);
+measure.observe(artwork);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   play();
@@ -228,3 +246,71 @@ new IntersectionObserver(([entry]) => {
 document.addEventListener("visibilitychange", play);
 reduced.addEventListener("change", play);
 resize();
+
+// The wall clock is always in the engineer's time zone, regardless of visitor location.
+const clock = $(".local-time");
+const dhakaTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Dhaka",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+function updateClock() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = dhakaTime.format(now);
+  setTimeout(updateClock, 60000 - (Date.now() % 60000) + 50);
+}
+updateClock();
+
+// Keep final figures in the HTML for screen readers and visitors without JavaScript.
+const numbers = [...document.querySelectorAll("[data-count]")];
+for (const number of numbers) {
+  const label = document.createElement("span");
+  label.className = "sr";
+  label.textContent = number.textContent;
+  number.setAttribute("aria-hidden", "true");
+  number.after(label);
+}
+const numericFormat = new Intl.NumberFormat("en-US");
+const metricView = new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (reduced.matches || userPaused) return;
+    const start = performance.now();
+    function tick(now) {
+      const t = reduced.matches || userPaused ? 1 : Math.min(1, Math.max(0, (now - start) / 920));
+      for (const number of numbers) {
+        number.textContent = numericFormat.format(
+          Math.round(Number(number.dataset.count) * (1 - (1 - t) ** 4)),
+        );
+      }
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  },
+  { threshold: 0.22 },
+);
+metricView.observe($(".outcomes"));
+
+// Retention percentages are from the thesis stability experiment, dataset version 1.
+const scoring = $(".score-switch");
+const methodButtons = [...scoring.querySelectorAll("button")];
+const bars = [...document.querySelectorAll(".chart .bar")];
+const domainOnly = bars.map((bar) => bar.querySelector("strong").textContent);
+const combined = ["89.9%", "93.7%", "93.3%", "93.5–93.7%"];
+scoring.hidden = false;
+methodButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    methodButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(index === i)));
+    const scores = index ? combined : domainOnly;
+    bars.forEach((bar, i) => {
+      bar.querySelector("strong").textContent = scores[i];
+      bar.style.setProperty("--value", parseFloat(scores[i]) + "%");
+    });
+    $("#chart-note").textContent = index
+      ? "With text similarity, all four methods retained at least 89.9% of matches."
+      : "Scores use the 19 learned research domains.";
+  });
+});
