@@ -294,6 +294,30 @@ const metricView = new IntersectionObserver(
 );
 metricView.observe($(".outcomes"));
 
+// Let readers trace one change through the runner, with no live agent calls.
+const stages = $(".stages");
+const stageButtons = [...stages.querySelectorAll("button")];
+function showStage(index) {
+  stageButtons.forEach((button, i) => {
+    const active = i === index;
+    button.setAttribute("aria-pressed", String(active));
+    document.getElementById(button.getAttribute("aria-controls")).setAttribute("aria-hidden", String(!active));
+  });
+}
+stageButtons.forEach((button, index) => {
+  button.addEventListener("click", () => showStage(index));
+  button.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const count = stageButtons.length;
+    const next = (index + (event.key === "ArrowLeft" ? -1 : 1) + count) % count;
+    stageButtons[next].focus();
+    showStage(next);
+  });
+});
+showStage(0);
+stages.hidden = false;
+
 // Retention percentages are from the thesis stability experiment, dataset version 1.
 const scoring = $(".score-switch");
 const methodButtons = [...scoring.querySelectorAll("button")];

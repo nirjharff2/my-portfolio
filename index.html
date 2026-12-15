@@ -3,31 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nirjhar Das — Go Backend Engineer</title>
+    <title>Nirjhar Das — Software Engineer · Go &amp; AI Agent Infrastructure</title>
     <meta
       name="description"
-      content="Nirjhar Das is a Go backend engineer based in Dhaka, Bangladesh. Explore his work on reliable APIs, PostgreSQL workers and reviewer assignment."
+      content="Nirjhar Das is a software engineer in Dhaka building Go backend systems and infrastructure for AI coding agents. Explore his projects, experience and research."
     />
     <meta name="theme-color" content="#060607" />
     <link rel="canonical" href="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:title" content="Nirjhar Das — Go Backend Engineer" />
+    <meta property="og:title" content="Nirjhar Das — Software Engineer" />
     <meta
       property="og:description"
-      content="Go services at SmartSeed Tech, open-source projects, and research on assigning reviewers to papers."
+      content="Go backend systems and AI agent infrastructure. See how I build services that recover from failures and tools that coordinate coding agents."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=2" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=3" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nirjhar Das, Go Backend Engineer, beside a knot of glowing orange filaments."
+      content="Nirjhar Das, Software Engineer working on Go backends and AI agent infrastructure, beside a glowing orange knot."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/solar.webp" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script defer src="main.js?v=2"></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="main.js?v=3"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -170,10 +172,10 @@
               <span></span>Dhaka, Bangladesh <i></i> <time class="local-time">UTC+6</time>
             </div>
             <h1 id="name">Nirjhar Das<span aria-hidden="true"></span></h1>
-            <p class="role">Go Backend Engineer</p>
+            <p class="role">Software Engineer</p>
             <p class="bio">
-              At <a href="#experience">SmartSeed Tech</a>, I build Go services that handle retries, recover
-              failed jobs, and protect sensitive data.
+              I build Go backend systems at <a href="#experience">SmartSeed Tech</a> and
+              design tools that coordinate <a href="#agent-infrastructure">AI coding agents</a>.
             </p>
             <div class="actions">
               <a class="pill primary" href="#experience"
@@ -353,6 +355,101 @@
             >All repositories <svg><use href="#external" /></svg
           ></a>
         </div>
+        <article id="agent-infrastructure" class="agent-project" aria-labelledby="agent-heading">
+          <div class="agent-intro">
+            <div class="mono">Developer tools</div>
+            <h3 id="agent-heading">AI agent infrastructure</h3>
+            <p>
+              I built a Node.js runner that turns a spec into a series of pull requests. It gives
+              Claude Code or Codex separate sessions to plan, write and review each change.
+            </p>
+            <p>
+              I wanted it to know when to stop. If an agent submits the same change after a rejection,
+              the runner pauses and asks me to step in.
+            </p>
+            <a
+              class="link"
+              href="https://github.com/nirjharff2/Autonomous-Go-Microservice-AGM-Agentic-Claude-Framework"
+              target="_blank"
+              rel="noopener"
+              ><svg><use href="#github" /></svg> Related Go framework <svg><use href="#external" /></svg
+            ></a>
+          </div>
+          <figure class="workflow">
+            <figcaption>From spec to pull request</figcaption>
+            <div class="stages" role="group" aria-label="Explore the runner’s stages" hidden>
+              <svg class="signal" aria-hidden="true" viewBox="0 0 500 100" preserveAspectRatio="none">
+                <defs>
+                  <path id="wave" d="M0 18 Q25 18 50 50 T100 50 T150 50 T200 50 T250 50 T300 50 T350 50 T400 50 T450 50 Q475 82 500 82" />
+                </defs>
+                <g id="ribbon">
+                  <use href="#wave" />
+                  <use href="#wave" transform="translate(0 12) scale(1 .76)" />
+                  <use href="#wave" transform="translate(0 23) scale(1 .54)" />
+                  <use href="#wave" transform="translate(0 33) scale(1 .34)" />
+                  <use href="#wave" transform="translate(0 43) scale(1 .14)" />
+                </g>
+                <use href="#ribbon" transform="translate(0 100) scale(1 -1)" />
+                <path d="M0 50h500" stroke-opacity=".8" />
+              </svg>
+              <button type="button" aria-pressed="true" aria-controls="stage-plan">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="3" />
+                  <path d="M8 8h8M8 12h8m-8 4h4" />
+                </svg>
+                Plan
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="stage-build">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+                </svg>
+                Build
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="stage-test">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8" />
+                </svg>
+                Test
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="stage-review">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="7.5" />
+                  <path d="m16 16 5 5M7 11l2 2 5-5" />
+                </svg>
+                Review
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="stage-deliver">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" />
+                  <path d="M6 7v10m12 0V9q0-4-4-4h-3m3-3-3 3 3 3" />
+                </svg>
+                Deliver
+              </button>
+            </div>
+            <div class="stage-info" aria-live="polite" aria-atomic="true">
+              <div id="stage-plan">
+                <h4>Set the scope</h4>
+                <p>A read-only planner breaks a milestone into small changes. Each one names the files it can touch and the tests it needs to pass.</p>
+              </div>
+              <div id="stage-build">
+                <h4>Work on one change</h4>
+                <p>The builder gets a branch, the relevant spec sections and feedback from earlier attempts. It records open questions for me.</p>
+              </div>
+              <div id="stage-test">
+                <h4>Check the result</h4>
+                <p>The runner checks which files changed and runs the affected modules’ build and test commands. A failure goes back to the builder.</p>
+              </div>
+              <div id="stage-review">
+                <h4>Get a second reading</h4>
+                <p>A separate read-only session compares the diff with the requirements and checks for weakened tests. Blocking findings go back to the builder.</p>
+              </div>
+              <div id="stage-deliver">
+                <h4>Resume after an interruption</h4>
+                <p>The runner saves the approved commit before it pushes to GitHub. If the connection drops, it can retry the push without repeating the build or review.</p>
+              </div>
+            </div>
+          </figure>
+        </article>
         <div class="projects">
           <article class="project">
             <div class="cover">
@@ -513,10 +610,11 @@
         </div>
         <div class="about-grid">
           <div class="about-text">
-            <p>What happens if someone clicks “Place order” twice?</p>
+            <p>What’s safe to retry?</p>
             <p>
-              I design services so a second click can safely repeat the request. If a worker fails, another
-              can pick up the job. A request ID helps trace what happened from the API to the database.
+              I keep coming back to this question. In a Go service, a second click on “Approve”
+              shouldn’t write a second record. In my tools for coding agents, a dropped connection
+              during a push shouldn’t mean another round of code review.
             </p>
             <p>
               I’m based in Dhaka, Bangladesh, and work remotely with SmartSeed Tech in Connecticut. I write Go
@@ -531,11 +629,15 @@
           <dl id="skills" aria-label="Technical skills">
             <div>
               <dt>Languages</dt>
-              <dd>Go, SQL, Python</dd>
+              <dd>Go, SQL, Python, JavaScript</dd>
             </div>
             <div>
               <dt>Backend engineering</dt>
               <dd>REST APIs, background workers, idempotency, role-based access control (RBAC)</dd>
+            </div>
+            <div>
+              <dt>AI agent orchestration</dt>
+              <dd>Node.js, Claude Code, Codex, automated checks, resumable workflows</dd>
             </div>
             <div>
               <dt>Data &amp; messaging</dt>
