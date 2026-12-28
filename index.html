@@ -2,690 +2,429 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nirjhar Das — Software Engineer · Go &amp; AI Agent Infrastructure</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nirjhar Das — Software Engineer</title>
     <meta
       name="description"
-      content="Nirjhar Das is a software engineer in Dhaka building Go backend systems and infrastructure for AI coding agents. Explore his projects, experience and research."
+      content="Nirjhar Das, software engineer in Dhaka. Go backend systems, DevOps, tools for coding agents and research on reviewer assignment."
     />
-    <meta name="theme-color" content="#060607" />
+    <meta name="theme-color" content="#fdfcf9" />
     <link rel="canonical" href="https://nirjharff2.github.io/my-portfolio/" />
     <meta property="og:title" content="Nirjhar Das — Software Engineer" />
     <meta
       property="og:description"
-      content="Go backend systems and AI agent infrastructure. See how I build services that recover from failures and tools that coordinate coding agents."
+      content="I build Go services, automate infrastructure and run a software factory from Dhaka, Bangladesh."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=3" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=4" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nirjhar Das, Software Engineer working on Go backends and AI agent infrastructure, beside a glowing orange knot."
+      content="Nirjhar Das, software engineer in Dhaka, beside a blue wireframe trefoil knot."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/solar.webp" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script defer src="main.js?v=3"></script>
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script defer src="main.js?v=4"></script>
   </head>
-  <body>
-    <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
-      <symbol id="monogram" viewBox="0 0 56 32">
-        <path
-          fill="currentColor"
-          stroke="none"
-          d="M0 30V2h7.5l12 16V2H27v28h-7.5l-12-16v16zm30 0v-7h6a7 7 0 1 0 0-14h-6V2h6a14 14 0 1 1 0 28Z"
-        />
-        <circle cx="52.5" cy="26.9" r="3.1" stroke="none" fill="var(--accent)" />
-      </symbol>
-      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7" /></symbol>
-      <symbol id="download" viewBox="0 0 24 24">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4" />
-      </symbol>
-      <symbol id="github" viewBox="0 0 24 24">
-        <path
-          fill="currentColor"
-          stroke="none"
-          fill-rule="evenodd"
-          d="M12 .75a11.53 11.53 0 0 0-3.65 22.46c.58.1.79-.25.79-.55v-2.2c-3.21.69-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.06 0 0 .97-.31 3.18 1.18A11.02 11.02 0 0 1 12 6.24c.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.6.24 2.77.12 3.06a4.44 4.44 0 0 1 1.18 3.1c0 4.44-2.7 5.41-5.27 5.7.41.36.78 1.07.78 2.15v3.2c0 .31.21.66.79.55A11.53 11.53 0 0 0 12 .75Z"
-        />
-      </symbol>
-      <symbol id="linkedin" viewBox="0 0 24 24">
-        <path
-          fill-rule="evenodd"
-          fill="currentColor"
-          stroke="none"
-          d="M3.55 1.6h16.9a1.95 1.95 0 0 1 1.95 1.95v16.9a1.95 1.95 0 0 1-1.95 1.95H3.55a1.95 1.95 0 0 1-1.95-1.95V3.55A1.95 1.95 0 0 1 3.55 1.6ZM5 9h3v10H5ZM6.5 4a1.76 1.76 0 1 0 0 3.52A1.76 1.76 0 0 0 6.5 4Zm3.86 5h2.95v1.37h.04c.41-.78 1.41-1.61 2.92-1.61 3.12 0 3.69 2.05 3.69 4.73V19h-3.08v-4.88c0-1.16-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V19h-3.01Z"
-        />
-      </symbol>
+  <body id="home">
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" /></symbol>
       <symbol id="mail" viewBox="0 0 24 24">
-        <rect x="2" y="4.5" width="20" height="15" rx="3" />
-        <path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6" />
+        <rect x="2" y="4.5" width="20" height="15" rx="2" />
+        <path d="m3 6 9 7 9-7" />
       </symbol>
-      <symbol id="copy" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" rx="3" />
-        <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M6 4l13 8-13 8Z" fill="currentColor" stroke="none" />
       </symbol>
     </svg>
-    <a class="skip" href="#experience">Skip to experience</a>
-    <header class="masthead">
-      <div class="wrap nav-row">
-        <a class="logo" href="#home" aria-label="Nirjhar Das — Home"
-          ><svg><use href="#monogram" /></svg
-        ></a>
-        <nav id="navigation" aria-label="Main">
-          <a href="#home" aria-current="location">Home</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#research">Research</a>
-          <a href="#about">About</a>
-        </nav>
-        <div class="nav-end">
-          <a class="talk pill" href="#contact"
-            >Let’s talk <svg><use href="#external" /></svg
-          ></a>
-          <button
-            class="menu-toggle circle"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            aria-controls="navigation"
-          >
-            <span></span><span></span>
-          </button>
-        </div>
+    <a class="skip" href="#about">Skip to content</a>
+    <header>
+      <div class="local">
+        <a href="#home" aria-label="Nirjhar Das, home"
+          ><img src="assets/nd.svg" alt="" width="31" height="31"
+        /></a>
+        <span>Dhaka, Bangladesh</span>
+        <time id="clock" hidden></time>
       </div>
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a
+          class="resume"
+          href="resume.pdf?v=4"
+          target="_blank"
+          rel="noopener"
+          aria-label="Résumé (PDF, opens in new tab)"
+          >Résumé <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </nav>
     </header>
+
     <main>
-      <section class="hero" id="home" aria-labelledby="name">
-        <div class="sky" aria-hidden="true">
-          <div class="instrument">
-            <svg viewBox="0 0 800 800" class="dial">
-              <defs>
-                <linearGradient id="arc" x1="5%" y1="10%" x2="85%" y2="90%">
-                  <stop stop-color="currentColor" stop-opacity=".65" />
-                  <stop offset=".3" stop-color="currentColor" stop-opacity=".08" />
-                  <stop offset=".7" stop-color="currentColor" stop-opacity=".24" />
-                  <stop offset="1" stop-color="currentColor" stop-opacity=".58" />
-                </linearGradient>
-                <g id="ticks" stroke-width="1.1">
-                  <path d="M400 25v10M400 765v10M25 400h10M765 400h10" />
-                </g>
-              </defs>
-              <circle cx="400" cy="400" r="370" stroke="url(#arc)" stroke-width=".75" />
-              <circle
-                cx="400"
-                cy="400"
-                r="349"
-                stroke="currentColor"
-                stroke-width=".6"
-                stroke-dasharray="1 7"
-                opacity=".51"
-              />
-              <circle
-                cx="400"
-                cy="400"
-                r="378"
-                stroke-width="5"
-                stroke-linecap="butt"
-                stroke-dasharray="1 8.896"
-                opacity=".24"
-              />
-              <g opacity=".65">
-                <use href="#ticks" />
-                <use href="#ticks" transform="rotate(30 400 400)" />
-                <use href="#ticks" transform="rotate(60 400 400)" />
-              </g>
-              <g class="orbit">
-                <path
-                  d="M400 30a370 370 0 0 1 174 43.5M400 770a370 370 0 0 1-174-43.5"
-                  stroke-width="1.2"
-                  opacity=".66"
-                />
-                <g class="glints">
-                  <circle cx="574" cy="73.5" r="3.4" />
-                  <circle cx="226" cy="726.5" r="3.4" />
-                </g>
-              </g>
-            </svg>
-          </div>
-          <div class="art">
-            <img
-              class="active"
-              alt=""
-              src="assets/solar.webp"
-              width="1650"
-              height="1650"
-              fetchpriority="high"
-            />
-            <img alt="" src="assets/polar.webp" width="1650" height="1650" fetchpriority="low" />
-            <img alt="" src="assets/dawn.webp" width="1650" height="1650" fetchpriority="low" />
-          </div>
-          <canvas id="sparks"></canvas>
-        </div>
-        <div class="wrap hero-body">
-          <div class="intro">
-            <div class="status mono">
-              <span></span>Dhaka, Bangladesh <i></i> <time class="local-time">UTC+6</time>
-            </div>
-            <h1 id="name">Nirjhar Das<span aria-hidden="true"></span></h1>
-            <p class="role">Software Engineer</p>
-            <p class="bio">
-              I build Go backend systems at <a href="#experience">SmartSeed Tech</a> and
-              design tools that coordinate <a href="#agent-infrastructure">AI coding agents</a>.
-            </p>
-            <div class="actions">
-              <a class="pill primary" href="#experience"
-                >Explore my work <svg class="down"><use href="#arrow" /></svg
-              ></a>
-              <a class="pill resume" href="resume.pdf" download="Nirjhar-Das-Resume.pdf"
-                ><svg><use href="#download" /></svg> Résumé</a
+      <div class="intro" id="about">
+        <div class="bio">
+          <h1>Nirjhar Das</h1>
+          <p>
+            I’m a software engineer at <a href="#experience">SmartSeed Tech</a>. I build backend services in
+            Go and automate testing, deployment and monitoring.
+          </p>
+          <p>
+            I also run a <a href="#agent-infrastructure">software factory</a> on a Linux VPS. When a run
+            stops, I hear about it on Telegram.
+          </p>
+          <ul class="profiles" aria-label="Contact and profiles">
+            <li>
+              <a href="mailto:nirjharff2@gmail.com"
+                ><svg aria-hidden="true"><use href="#mail" /></svg> nirjharff2@gmail.com</a
               >
+            </li>
+            <li>
+              <a href="https://github.com/nirjharff2"
+                >GitHub <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/nirjhar-neer/"
+                >LinkedIn <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </li>
+          </ul>
+        </div>
+        <figure aria-label="Mathematical drawings">
+          <div class="drawing">
+            <noscript
+              ><img
+                width="800"
+                height="680"
+                src="assets/trefoil.webp"
+                alt="Blue wireframe drawing of a trefoil knot"
+            /></noscript>
+            <canvas
+              hidden
+              aria-label="Rotate the drawing with the arrow keys or drag it"
+              role="img"
+              title="Drag to rotate"
+            ></canvas>
+          </div>
+          <figcaption>
+            <span id="caption" aria-live="polite">Fig. 1 — Trefoil knot</span>
+            <div id="controls" hidden>
+              <button id="prev" aria-label="Previous figure" title="Previous figure">
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <button id="motion" aria-label="Pause animation" title="Pause animation">
+                <svg aria-hidden="true"><use href="#pause" /></svg>
+              </button>
+              <button id="next" aria-label="Next figure" title="Next figure">
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
             </div>
-          </div>
-        </div>
-        <div class="wrap hero-bottom">
-          <div class="social">
-            <a href="https://github.com/nirjharff2" aria-label="GitHub" target="_blank" rel="noopener"
-              ><svg><use href="#github" /></svg
-            ></a>
-            <a
-              href="https://www.linkedin.com/in/nirjhar-neer/"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener"
-              ><svg><use href="#linkedin" /></svg
-            ></a>
-            <a href="mailto:nirjharff2@gmail.com" aria-label="Email Nirjhar"
-              ><svg><use href="#mail" /></svg
-            ></a>
-          </div>
-          <a class="scroll mono" href="#experience"
-            ><svg class="down"><use href="#arrow" /></svg> Scroll to explore</a
-          >
-          <div class="gallery" role="group" aria-label="Change artwork">
-            <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
-              <svg viewBox="0 0 24 24">
-                <path class="pause" d="M8 5v14m8-14v14" />
-                <path class="play" d="m7 5 11 7-11 7z" />
-              </svg>
-            </button>
-            <div class="counter mono" aria-live="polite" aria-atomic="true">
-              <span class="sr" id="piece">Solar knot, artwork</span><span id="current">01</span
-              ><span class="track"><i></i></span><span class="sr">of</span>03
-            </div>
-            <button class="circle prev" aria-label="Previous artwork">
-              <svg><use href="#arrow" /></svg>
-            </button>
-            <button class="circle next" aria-label="Next artwork">
-              <svg><use href="#arrow" /></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-      <section class="section wrap" id="experience" aria-labelledby="experience-heading">
-        <div class="section-top">
-          <h2 id="experience-heading">Experience<span>.</span></h2>
-          <a class="link" href="resume.pdf" target="_blank" rel="noopener"
-            >View résumé <svg><use href="#external" /></svg
-          ></a>
-        </div>
-        <div class="outcomes" aria-label="Results at SmartSeed Tech">
-          <div>
-            <strong><span data-count="81">81</span><em>%</em></strong>
-            <p>Lower infrastructure costs</p>
-            <div class="mono">PHI Guard</div>
-          </div>
-          <div>
-            <strong><em>≈</em><span data-count="5">5</span><em> ms</em></strong>
-            <p>p95 latency for rule checks</p>
-            <div class="mono">PHI Guard</div>
-          </div>
-          <div>
-            <strong><span data-count="1072">1,072</span></strong>
-            <p>Automated tests for a 110-route API</p>
-            <div class="mono">ThriveMedix Scan</div>
-          </div>
-        </div>
-        <div class="roles">
-          <article class="job">
-            <div class="job-title">
-              <div class="mono">Oct 2026 – Present</div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section id="experience" aria-labelledby="work-title">
+        <h2 id="work-title">Experience</h2>
+        <div>
+          <article>
+            <div class="heading">
               <h3>SmartSeed Tech</h3>
-              <p>Software Engineer</p>
-              <small>Connecticut, US · Remote</small>
+              <span class="date">Oct 2026 – Present</span>
             </div>
-            <div class="cases">
-              <details open>
-                <summary>
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5L12 2Z" />
-                    <path d="m8 12 2.5 2.5L16 9" />
-                  </svg>
-                  <span>PHI Guard</span><small>Latency &amp; cost</small><i></i>
-                </summary>
-                <p>
-                  I replaced language model calls that took 5–6 seconds with deterministic checks and a
-                  separate named entity recognition service. At the 95th percentile, the checks took about 5
-                  ms and the recognition service took at most 300 ms. Infrastructure costs fell by 81%.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  <svg viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="18" height="18" rx="4" />
-                    <path d="M3 9h18M7 6h.1M10 6h.1M6 15h3l2-3 2 6 2-3h3" />
-                  </svg>
-                  <span>ThriveMedix Scan</span><small>API testing</small><i></i>
-                </summary>
-                <p>
-                  I rebuilt a client-approved website audit prototype with 110 API routes and 1,072 automated
-                  tests. I packaged the Go services and PostgreSQL database with Docker Compose so the team
-                  could run the stack together.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  <svg viewBox="0 0 24 24">
-                    <ellipse cx="12" cy="5.5" rx="8" ry="3.5" />
-                    <path d="M4 5.5V18c0 5 16 5 16 0V5.5M4 12c0 5 16 5 16 0" />
-                  </svg>
-                  <span>SiteVault</span><small>Worker recovery</small><i></i>
-                </summary>
-                <p>
-                  I built an archive for JavaScript-rendered pages and their assets. Workers renew leases on a
-                  PostgreSQL queue so another worker can recover a stalled job. I added protections against
-                  server-side request forgery and integration tests for failure paths.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  <svg viewBox="0 0 24 24">
-                    <rect x="5" y="3" width="14" height="18" rx="3" />
-                    <path d="M9 8h6M9 11h4m-4 4 2 2 4-4" />
-                  </svg>
-                  <span>Governance</span><small>Data consistency</small><i></i>
-                </summary>
-                <p>
-                  I made approval requests safe to retry without duplicating the write. Each database
-                  transaction saves the application state, the audit record and the outbox event together, so
-                  a failure rolls back all three.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  <svg viewBox="0 0 24 24">
-                    <rect x="4" y="10" width="16" height="12" rx="3" />
-                    <path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2" />
-                  </svg>
-                  <span>LookMass</span><small>Access control</small><i></i>
-                </summary>
-                <p>
-                  I built sign-in and server-side sessions. I centralized authorization so each request
-                  follows the same rules for the user’s role, region, business and account status.
-                </p>
-              </details>
-            </div>
+            <p class="role">Software Engineer <span>Remote · Connecticut, US</span></p>
+            <p>
+              I replaced PHI Guard’s language model calls with rule checks and a named entity recognition
+              service. That cut infrastructure costs by 81%.
+            </p>
+            <p>
+              I also rebuilt ThriveMedix Scan, a website audit prototype with 110 API routes and 1,072
+              automated tests. Docker Compose runs the Go API and PostgreSQL together.
+            </p>
+            <details>
+              <summary>Engineering notes</summary>
+              <dl>
+                <dt>PHI Guard</dt>
+                <dd>
+                  The old model calls took 5–6 seconds. At the 95th percentile, the new rule checks took about
+                  5 ms and the entity recognition service took at most 300 ms.
+                </dd>
+                <dt>SiteVault</dt>
+                <dd>
+                  I built an archive for JavaScript-rendered pages and their assets. Workers renew leases in
+                  PostgreSQL. When one stops sending heartbeats, another can finish the crawl. I added SSRF
+                  protections and integration tests for interrupted jobs.
+                </dd>
+                <dt>Governance</dt>
+                <dd>
+                  A second click on “Approve” shouldn’t record a second decision. I made each request safe to
+                  retry and wrote the state change, audit record and outbox event in one transaction.
+                </dd>
+                <dt>LookMass</dt>
+                <dd>
+                  I built sign-in and server-side sessions, then centralized access checks for role, region,
+                  business and account status.
+                </dd>
+              </dl>
+            </details>
           </article>
-          <article class="job">
-            <div class="job-title">
-              <div class="mono">Jul 2026 – Oct 2026</div>
+          <article>
+            <div class="heading">
               <h3>TONY, LLC</h3>
-              <p>Backend Architecture &amp; Engineering Intern</p>
-              <small>New York, US · Remote</small>
+              <span class="date">Jul – Oct 2026</span>
             </div>
-            <div class="internship">
-              <h4>Shop Online New York (SONNY)</h4>
-              <p>
-                I reviewed around 200 Java and Spring Boot endpoints to understand how the store’s services
-                shared data. I found that 22 of 59 JPA relationships crossed business boundaries and
-                documented those dependencies in a peer-reviewed handover.
-              </p>
-            </div>
+            <p class="role">
+              Backend Architecture &amp; Engineering Intern <span>Remote · New York, US</span>
+            </p>
+            <p>
+              I reviewed about 200 Spring Boot endpoints for Shop Online New York. I found that 22 of 59 JPA
+              relationships crossed business domain boundaries and documented them in a peer-reviewed
+              handover.
+            </p>
           </article>
-        </div>
-      </section>
-      <section class="section wrap" id="projects" aria-labelledby="projects-heading">
-        <div class="section-top">
-          <h2 id="projects-heading">Selected projects<span>.</span></h2>
-          <a class="link" href="https://github.com/nirjharff2?tab=repositories" target="_blank" rel="noopener"
-            >All repositories <svg><use href="#external" /></svg
-          ></a>
-        </div>
-        <article id="agent-infrastructure" class="agent-project" aria-labelledby="agent-heading">
-          <div class="agent-intro">
-            <div class="mono">Developer tools</div>
-            <h3 id="agent-heading">AI agent infrastructure</h3>
-            <p>
-              I built a Node.js runner that turns a spec into a series of pull requests. It gives
-              Claude Code or Codex separate sessions to plan, write and review each change.
-            </p>
-            <p>
-              I wanted it to know when to stop. If an agent submits the same change after a rejection,
-              the runner pauses and asks me to step in.
-            </p>
-            <a
-              class="link"
-              href="https://github.com/nirjharff2/Autonomous-Go-Microservice-AGM-Agentic-Claude-Framework"
-              target="_blank"
-              rel="noopener"
-              ><svg><use href="#github" /></svg> Related Go framework <svg><use href="#external" /></svg
-            ></a>
-          </div>
-          <figure class="workflow">
-            <figcaption>From spec to pull request</figcaption>
-            <div class="stages" role="group" aria-label="Explore the runner’s stages" hidden>
-              <svg class="signal" aria-hidden="true" viewBox="0 0 500 100" preserveAspectRatio="none">
-                <defs>
-                  <path id="wave" d="M0 18 Q25 18 50 50 T100 50 T150 50 T200 50 T250 50 T300 50 T350 50 T400 50 T450 50 Q475 82 500 82" />
-                </defs>
-                <g id="ribbon">
-                  <use href="#wave" />
-                  <use href="#wave" transform="translate(0 12) scale(1 .76)" />
-                  <use href="#wave" transform="translate(0 23) scale(1 .54)" />
-                  <use href="#wave" transform="translate(0 33) scale(1 .34)" />
-                  <use href="#wave" transform="translate(0 43) scale(1 .14)" />
-                </g>
-                <use href="#ribbon" transform="translate(0 100) scale(1 -1)" />
-                <path d="M0 50h500" stroke-opacity=".8" />
-              </svg>
-              <button type="button" aria-pressed="true" aria-controls="stage-plan">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="4" y="3" width="16" height="18" rx="3" />
-                  <path d="M8 8h8M8 12h8m-8 4h4" />
-                </svg>
-                Plan
-              </button>
-              <button type="button" aria-pressed="false" aria-controls="stage-build">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
-                </svg>
-                Build
-              </button>
-              <button type="button" aria-pressed="false" aria-controls="stage-test">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8" />
-                </svg>
-                Test
-              </button>
-              <button type="button" aria-pressed="false" aria-controls="stage-review">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="10.5" cy="10.5" r="7.5" />
-                  <path d="m16 16 5 5M7 11l2 2 5-5" />
-                </svg>
-                Review
-              </button>
-              <button type="button" aria-pressed="false" aria-controls="stage-deliver">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" />
-                  <path d="M6 7v10m12 0V9q0-4-4-4h-3m3-3-3 3 3 3" />
-                </svg>
-                Deliver
-              </button>
-            </div>
-            <div class="stage-info" aria-live="polite" aria-atomic="true">
-              <div id="stage-plan">
-                <h4>Set the scope</h4>
-                <p>A read-only planner breaks a milestone into small changes. Each one names the files it can touch and the tests it needs to pass.</p>
-              </div>
-              <div id="stage-build">
-                <h4>Work on one change</h4>
-                <p>The builder gets a branch, the relevant spec sections and feedback from earlier attempts. It records open questions for me.</p>
-              </div>
-              <div id="stage-test">
-                <h4>Check the result</h4>
-                <p>The runner checks which files changed and runs the affected modules’ build and test commands. A failure goes back to the builder.</p>
-              </div>
-              <div id="stage-review">
-                <h4>Get a second reading</h4>
-                <p>A separate read-only session compares the diff with the requirements and checks for weakened tests. Blocking findings go back to the builder.</p>
-              </div>
-              <div id="stage-deliver">
-                <h4>Resume after an interruption</h4>
-                <p>The runner saves the approved commit before it pushes to GitHub. If the connection drops, it can retry the push without repeating the build or review.</p>
-              </div>
-            </div>
-          </figure>
-        </article>
-        <div class="projects">
-          <article class="project">
-            <div class="cover">
-              <img width="1280" height="620" loading="lazy" src="assets/marigold.webp" alt="" />
-            </div>
-            <div class="heading">
-              <h3>
-                <a href="https://github.com/nirjharff2/marigold" target="_blank" rel="noopener"
-                  >Marigold<span class="sr"> on GitHub</span></a
-                >
-              </h3>
-              <svg><use href="#external" /></svg>
-            </div>
-            <p>
-              I built the document engine for an AI invitation studio. It protects names and dates, rejects
-              stale edits and wraps Bangla and Latin text without splitting character clusters. CI runs
-              automated tests and Go race checks.
-            </p>
-            <div class="stack"><span>Go</span><span>PostgreSQL</span><span>Text shaping</span></div>
-          </article>
-          <article class="project">
-            <div class="cover">
-              <img width="1280" height="620" loading="lazy" src="assets/orders.webp" alt="" />
-            </div>
-            <div class="heading">
-              <h3>
-                <a
-                  href="https://github.com/nirjharff2/Order-placement-microservice"
-                  target="_blank"
-                  rel="noopener"
-                  >Order Placement Microservice<span class="sr"> on GitHub</span></a
-                >
-              </h3>
-              <svg><use href="#external" /></svg>
-            </div>
-            <p>
-              My order API verifies the buyer, records exact decimal amounts and publishes events to RabbitMQ.
-              I added request IDs, Prometheus metrics and readiness checks, then tested PostgreSQL queries
-              with Testcontainers.
-            </p>
-            <div class="stack"><span>Go</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
-          </article>
-        </div>
-        <div class="archive">
-          <a href="https://github.com/nirjharff2/Compiler-design" target="_blank" rel="noopener"
-            ><img width="1280" height="620" loading="lazy" src="assets/compiler.webp" alt="" /><span
-              >Bangla compiler</span
-            ><small>C++ · Flex · Bison · LLVM</small><svg><use href="#external" /></svg
-          ></a>
-          <a
-            href="https://github.com/nirjharff2/distributed-contest-management-system"
-            target="_blank"
-            rel="noopener"
-            ><img width="1280" height="620" loading="lazy" src="assets/contest.webp" alt="" /><span
-              >Distributed contest system</span
-            ><small>Python · FastAPI · WebSockets</small><svg><use href="#external" /></svg
-          ></a>
-          <a
-            href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform"
-            target="_blank"
-            rel="noopener"
-            ><img width="1280" height="620" loading="lazy" src="assets/services.webp" alt="" /><span
-              >Commerce microservices</span
-            ><small>Go · Redis · RabbitMQ</small><svg><use href="#external" /></svg
-          ></a>
-        </div>
-      </section>
-      <section class="section research" id="research" aria-labelledby="thesis-heading">
-        <div class="wrap">
-          <div class="section-top">
-            <h2 id="thesis-heading">Research<span>.</span></h2>
-            <span class="mono">BSc thesis defense &nbsp; / &nbsp; Nov 2026</span>
-          </div>
-          <div class="thesis">
-            <div class="question">
-              <h3>How stable are reviewer assignments across model runs?</h3>
-              <p>
-                Ask a language model about the same paper twice and it may name different fields. In my
-                thesis, nearly half the reviewer matches changed between individual runs when I used domain
-                scores alone.
-              </p>
-              <p>
-                I used topic modeling to identify 19 research domains in reviewers’ publications and sampled
-                each paper’s profile ten times. Averaging the scores kept more matches stable. Adding text
-                similarity raised retention above 89% for all four assignment methods.
-              </p>
-            </div>
-            <figure class="results">
-              <figcaption>How many reviewer matches stayed the same?</figcaption>
-              <p>Share of paper–reviewer pairs retained across runs.</p>
-              <div class="score-switch" role="group" aria-label="Compare scoring methods" hidden>
-                <button type="button" aria-pressed="true">Domains only</button>
-                <button type="button" aria-pressed="false">Domains + text</button>
-              </div>
-              <div id="chart-note" role="status">Scores use the 19 learned research domains.</div>
-              <div class="chart" role="group" aria-label="Pairs retained">
-                <div class="bar" style="--value: 54.4%">
-                  <span>Single run</span><strong>54.4%</strong><i></i>
-                </div>
-                <div class="bar" style="--value: 63%">
-                  <span>Average score</span><strong>63.0%</strong><i></i>
-                </div>
-                <div class="bar" style="--value: 58.9%">
-                  <span>Robust max–min</span><strong>58.9%</strong><i></i>
-                </div>
-                <div class="bar" style="--value: 63.2%">
-                  <span>Bertsimas–Sim (Γ = 20)</span><strong>63.2%</strong><i></i>
-                </div>
-              </div>
-              <div class="chart-labels mono">
-                <span>463 papers</span><span>58 reviewers</span><span>1,389 pairs</span>
-              </div>
-            </figure>
-          </div>
-          <details class="methods">
-            <summary>Thesis details and results<span aria-hidden="true"></span></summary>
-            <div class="method-grid">
-              <div>
-                <h4>
-                  Uncertainty-Aware Reviewer Assignment via Learned Research Domains and Robust Optimization
-                </h4>
-                <p>Green University of Bangladesh<br />Supervised by Prof. Dr. Md. Saiful Azad</p>
-              </div>
-              <div>
-                <h4>Method</h4>
-                <p>
-                  I used FASTopic and K-means to build profiles from each reviewer’s publications. I then ran
-                  Qwen 2.5 7B ten times on the paper titles and abstracts. Each assignment had to give every
-                  paper three reviewers, cap each reviewer’s workload at 25 papers and exclude conflicts of
-                  interest.
-                </p>
-                <h4>Quality and speed</h4>
-                <p>
-                  Using domain scores alone, the robust solver raised worst-case match quality from 98.1% to
-                  99.1% of the nominal optimum. Solve time rose from 0.6 to 94 seconds. These tests used one
-                  dataset version, with ten model runs split into two groups of five for the stability
-                  comparison.
-                </p>
-                <h4>Text similarity</h4>
-                <p>
-                  Across ten dataset versions, averaging the three closest MiniLM publication matches gave a
-                  weighted Kendall-tau loss of 0.208, compared with 0.245 for mean-pooled SPECTER2. Lower is
-                  better. I tuned the number of matches on the evaluation data, so this estimate may be
-                  optimistic.
-                </p>
-              </div>
-            </div>
+          <details id="skills" class="more">
+            <summary>Technical skills</summary>
+            <dl>
+              <dt>Backend engineering</dt>
+              <dd>
+                Go, Python, SQL, REST APIs, background workers, role-based access control, idempotency and
+                transactional outboxes.
+              </dd>
+              <dt>Data and messaging</dt>
+              <dd>PostgreSQL, pgx and RabbitMQ.</dd>
+              <dt>DevOps and automation</dt>
+              <dd>
+                Linux, systemd, Docker, Docker Compose, Git, GitHub Actions and Node.js workflows for coding
+                agents.
+              </dd>
+              <dt>Testing and monitoring</dt>
+              <dd>
+                Unit and integration tests, Testcontainers, Go race detection, Prometheus, structured logs and
+                health checks.
+              </dd>
+            </dl>
           </details>
         </div>
       </section>
 
-      <section class="section wrap" id="about" aria-labelledby="about-heading">
-        <div class="section-top">
-          <h2 id="about-heading">About me<span>.</span></h2>
-          <a class="link" href="resume.pdf" target="_blank" rel="noopener"
-            >Open résumé <svg><use href="#external" /></svg
-          ></a>
-        </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>What’s safe to retry?</p>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Selected projects</h2>
+        <div>
+          <article id="agent-infrastructure">
+            <div class="heading">
+              <h3>Software Factory</h3>
+              <span class="tech">Node.js · Linux · GitHub</span>
+            </div>
             <p>
-              I keep coming back to this question. In a Go service, a second click on “Approve”
-              shouldn’t write a second record. In my tools for coding agents, a dropped connection
-              during a push shouldn’t mean another round of code review.
+              I built a runner that turns a specification into small pull requests. Separate AI agents plan,
+              write and review each change. The pipeline has merged 207 changes into the ThriveMedix
+              Compliance Engine.
             </p>
+            <details>
+              <summary>From specification to merge</summary>
+              <ol>
+                <li>A planner sets the scope for one change and names the files and tests involved.</li>
+                <li>
+                  A coding agent works on a branch. The runner checks the diff, builds the affected modules
+                  and runs the tests.
+                </li>
+                <li>
+                  A separate reviewer checks the work against the specification. If a rejected change comes
+                  back unchanged, the runner stops and asks me to look.
+                </li>
+                <li>
+                  The runner saves the approved commit before pushing, so a network failure doesn’t cost
+                  another review.
+                </li>
+              </ol>
+              <p>
+                See my
+                <a
+                  href="https://github.com/nirjharff2/Autonomous-Go-Microservice-AGM-Agentic-Claude-Framework"
+                  >related Go framework</a
+                >
+                on GitHub.
+              </p>
+            </details>
+          </article>
+          <article>
+            <div class="heading">
+              <h3>Telegram bot for VPS operations</h3>
+              <span class="tech">Python · systemd · Docker</span>
+            </div>
             <p>
-              I’m based in Dhaka, Bangladesh, and work remotely with SmartSeed Tech in Connecticut. I write Go
-              for backend services and use Python for research.
+              When a factory run stops, my bot sends me a Telegram alert. I can check memory and containers by
+              voice or text, read a daily summary and approve service restarts. Only my account can issue
+              commands.
             </p>
-            <div id="education">
-              <div class="mono">Education &nbsp; / &nbsp; Jul 2021 – Aug 2026</div>
-              <h3>Green University of Bangladesh</h3>
-              <p>BSc in Computer Science &amp; Engineering</p>
+          </article>
+          <article>
+            <div class="heading">
+              <h3>
+                <a href="https://github.com/nirjharff2/marigold"
+                  >Marigold <svg aria-hidden="true"><use href="#out" /></svg
+                ></a>
+              </h3>
+              <span class="tech">Go · PostgreSQL · GitHub Actions</span>
             </div>
-          </div>
-          <dl id="skills" aria-label="Technical skills">
-            <div>
-              <dt>Languages</dt>
-              <dd>Go, SQL, Python, JavaScript</dd>
+            <p>
+              My open-source invitation editor keeps names and dates intact during AI edits. The layout engine
+              wraps Bangla and Latin text without splitting character clusters. Every push runs static
+              analysis and Go’s race detector.
+            </p>
+          </article>
+          <article>
+            <div class="heading">
+              <h3>
+                <a href="https://github.com/nirjharff2/Order-placement-microservice"
+                  >Order placement service <svg aria-hidden="true"><use href="#out" /></svg
+                ></a>
+              </h3>
+              <span class="tech">Go · PostgreSQL · RabbitMQ</span>
             </div>
-            <div>
-              <dt>Backend engineering</dt>
-              <dd>REST APIs, background workers, idempotency, role-based access control (RBAC)</dd>
-            </div>
-            <div>
-              <dt>AI agent orchestration</dt>
-              <dd>Node.js, Claude Code, Codex, automated checks, resumable workflows</dd>
-            </div>
-            <div>
-              <dt>Data &amp; messaging</dt>
-              <dd>PostgreSQL, pgx, RabbitMQ, transactions, transactional outbox</dd>
-            </div>
-            <div>
-              <dt>Tools &amp; delivery</dt>
-              <dd>Docker, Docker Compose, GitHub Actions, Git, Linux</dd>
-            </div>
-            <div>
-              <dt>Testing &amp; monitoring</dt>
-              <dd>Unit and integration tests, Testcontainers, Go race detector, Prometheus</dd>
-            </div>
-          </dl>
+            <p>
+              The API validates buyers, stores exact decimal amounts and publishes order events to RabbitMQ. I
+              added Prometheus metrics, request IDs and readiness probes, then tested the database with
+              Testcontainers.
+            </p>
+          </article>
+          <details class="more">
+            <summary>More projects</summary>
+            <ul>
+              <li>
+                <a href="https://github.com/nirjharff2/Compiler-design">Bangla compiler</a> using Flex, Bison
+                and LLVM
+              </li>
+              <li>
+                <a href="https://github.com/nirjharff2/distributed-contest-management-system"
+                  >Distributed contest system</a
+                >
+                with FastAPI and WebSockets
+              </li>
+              <li>
+                <a href="https://github.com/nirjharff2/B2B2C-Multi-Tenant-SaaS-Platform"
+                  >Commerce microservices</a
+                >
+                in Go with Redis and RabbitMQ
+              </li>
+            </ul>
+          </details>
         </div>
       </section>
 
-      <section class="contact section" id="contact" aria-labelledby="contact-heading">
-        <div class="wrap">
-          <div class="status mono"><span></span>Get in touch</div>
-          <h2 id="contact-heading">Let’s talk<span>.</span></h2>
-          <div class="email">
-            <a href="mailto:nirjharff2@gmail.com"
-              >nirjharff2@gmail.com <svg><use href="#external" /></svg
-            ></a>
-            <button class="circle" id="copy-email" aria-label="Copy email address">
-              <svg><use href="#copy" /></svg>
-            </button>
-            <span role="status" id="notice"></span>
-          </div>
+      <section id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research</h2>
+        <div>
+          <article>
+            <h3>How stable are reviewer assignments across model runs?</h3>
+            <p>
+              Ask a language model about the same paper twice and it may name different fields. In my thesis,
+              I study how often that changes which reviewers get the paper.
+            </p>
+            <p>
+              With domain scores alone, the single-run method kept 54.4% of reviewer matches when I repeated
+              the experiment. Adding text similarity to reviewers’ past publications raised that figure to
+              89.9%.
+            </p>
+            <details>
+              <summary>Method and results</summary>
+              <p>
+                I grouped publications into 19 research domains and ran Qwen 2.5 7B ten times on each paper’s
+                title and abstract. I assigned three reviewers per paper, excluded conflicts and capped
+                workloads at 25 papers per reviewer.
+              </p>
+              <table>
+                <caption>
+                  Reviewer pairs retained across runs for 463 papers and 58 reviewers
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Method</th>
+                    <th scope="col">Domains only</th>
+                    <th scope="col">With text similarity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Single run</th>
+                    <td>54.4%</td>
+                    <td>89.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Average score</th>
+                    <td>63.0%</td>
+                    <td>93.7%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Robust max–min</th>
+                    <td>58.9%</td>
+                    <td>93.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bertsimas–Sim (Γ = 20)</th>
+                    <td>63.2%</td>
+                    <td>93.5–93.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                I compared two groups of five runs on one dataset version. I tuned the number of similar
+                publications on the evaluation data, so these estimates may be optimistic.
+              </p>
+            </details>
+          </article>
+          <article id="education">
+            <div class="heading">
+              <h3>Green University of Bangladesh</h3>
+              <span class="date">Jul 2021 – Present</span>
+            </div>
+            <p>BSc in Computer Science and Engineering, in progress.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div>
+          <p>
+            Email me at <a id="email" href="mailto:nirjharff2@gmail.com">nirjharff2@gmail.com</a>.
+            <button id="copy" hidden>Copy email</button><span role="status" id="notice"></span>
+          </p>
+          <ul class="profiles" aria-label="More links">
+            <li>
+              <a href="https://github.com/nirjharff2"
+                >GitHub <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/nirjhar-neer/"
+                >LinkedIn <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="https://leetcode.com/u/nirjharff/"
+                >LeetCode <svg aria-hidden="true"><use href="#out" /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="resume.pdf?v=4" download="Nirjhar-Das-Resume.pdf"
+                >Résumé (PDF) <svg class="down" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
-    <footer class="wrap">
+    <footer>
       <span>© 2026 Nirjhar Das</span>
-      <div>
-        <a href="https://github.com/nirjharff2" class="link" target="_blank" rel="noopener"
-          >GitHub <svg><use href="#external" /></svg
-        ></a>
-        <a href="https://www.linkedin.com/in/nirjhar-neer/" class="link" target="_blank" rel="noopener"
-          >LinkedIn <svg><use href="#external" /></svg
-        ></a>
-        <a href="https://leetcode.com/u/nirjharff/" class="link" target="_blank" rel="noopener"
-          >LeetCode <svg><use href="#external" /></svg
-        ></a>
-      </div>
-      <a class="link" href="#home"
-        >Back to top <svg class="up"><use href="#arrow" /></svg
+      <a href="#home"
+        >Back to top <svg class="up" aria-hidden="true"><use href="#arrow" /></svg
       ></a>
     </footer>
   </body>
