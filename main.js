@@ -1,381 +1,150 @@
-// Sweep a circular cross-section along each space curve. All coordinates are
-// computed once on selection, so the animation only needs a camera transform.
-const tau = 2 * Math.PI;
-const { sin, cos } = Math;
-const figures = [
-  {
-    name: "Trefoil knot",
-    rings: 192,
-    radius: 0.755,
-    size: 3.74,
-    angles: [0.25, -0.22, 0.46],
-    path: (t) => [sin(t) + 2 * sin(2 * t), cos(t) - 2 * cos(2 * t), -sin(3 * t)],
-  },
-  {
-    name: "Toroidal wave",
-    rings: 132,
-    radius: 0.82,
-    size: 3.1,
-    angles: [0.76, 0.32, -0.15],
-    path: (t) => [2.15 * cos(t), 2.15 * sin(t), 1.03 * sin(3 * t)],
-  },
-  {
-    name: "Cinquefoil knot",
-    rings: 200,
-    radius: 0.47,
-    size: 3.6,
-    angles: [-0.28, -0.26, 0.12],
-    path: (t) => [
-      (2.14 + 0.94 * cos(5 * t)) * cos(2 * t),
-      (2.14 + 0.94 * cos(5 * t)) * sin(2 * t),
-      0.84 * sin(5 * t),
-    ],
-  },
-];
-
-function unit(x, y, z) {
-  const length = Math.hypot(x, y, z);
-  return [x / length, y / length, z / length];
+const clock = document.querySelector("#clock");
+const dhaka = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Dhaka",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+function updateClock() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = dhaka.format(now);
+  clock.hidden = false;
+  setTimeout(updateClock, 60050 - (Date.now() % 60000));
 }
-const sides = 48;
-const fillColors = Array.from({ length: 33 }, (_, i) => "hsl(225 100% " + (88 + i / 2) + "%)");
-function makeTube({ path, rings, radius }) {
-  const mesh = [];
-  for (let i = 0; i < rings; i++) {
-    const t = (tau * i) / rings;
-    const [x, y, z] = path(t);
-    const before = path(t - 0.0001);
-    const [u, v, w] = unit(...path(t + 0.0001).map((n, j) => n - before[j]));
-    const [a, b] = unit(-v, u, 0);
-    const vertices = new Float32Array(sides * 3);
-    for (let j = 0; j < sides; j++) {
-      const c = radius * cos((tau * j) / sides);
-      const s = radius * sin((tau * j) / sides);
-      vertices[3 * j] = x + a * c - w * b * s;
-      vertices[3 * j + 1] = y + b * c + w * a * s;
-      vertices[3 * j + 2] = z + (u * b - v * a) * s;
+updateClock();
+
+const copy = document.querySelector("#copy");
+if (navigator.clipboard) {
+  copy.hidden = false;
+  let timer;
+  copy.addEventListener("click", async () => {
+    const mail = document.querySelector("#email");
+    const notice = document.querySelector("#notice");
+    try {
+      await navigator.clipboard.writeText(mail.textContent);
+      notice.textContent = "Copied";
+    } catch {
+      getSelection().selectAllChildren(mail);
+      notice.textContent = "Address selected. Use Copy to save it.";
     }
-    mesh.push({ x, y, z, vertices, xy: new Float32Array(sides * 2), depth: 0, start: 0 });
-  }
-  mesh.forEach((ring, i) => (ring.next = mesh[(i + 1) % rings]));
-  return mesh;
+    clearTimeout(timer);
+    timer = setTimeout(() => (notice.textContent = ""), 2500);
+  });
 }
 
-function render(ctx, mesh, angles, zoom) {
-  const [pitch, yaw, roll] = angles;
-  const a = cos(pitch),
-    b = sin(pitch),
-    c = cos(yaw),
-    d = sin(yaw);
-  const e = cos(roll),
-    f = sin(roll);
-  const xx = c * e,
-    xy = b * d * e - a * f,
-    xz = a * d * e + b * f;
-  const yx = c * f,
-    yy = b * d * f + a * e,
-    yz = a * d * f - b * e;
-  const zx = -d,
-    zy = b * c,
-    zz = a * c;
-  let minX = Infinity,
-    minY = Infinity,
-    maxX = -Infinity,
-    maxY = -Infinity;
-  for (const ring of mesh) {
-    const v = ring.vertices,
-      p = ring.xy;
-    ring.depth = ring.x * zx + ring.y * zy + ring.z * zz;
-    let nearest = -Infinity;
-    for (let j = 0, k = 0; j < v.length; j += 3, k += 2) {
-      const x = v[j],
-        y = v[j + 1],
-        z = v[j + 2];
-      const depth = x * zx + y * zy + z * zz;
-      if (depth > nearest) {
-        nearest = depth;
-        ring.start = (k + sides * 1.5) % (sides * 2);
-      }
-      const px = (p[k] = x * xx + y * xy + z * xz);
-      const py = (p[k + 1] = x * yx + y * yy + z * yz);
-      minX = Math.min(minX, px);
-      maxX = Math.max(maxX, px);
-      minY = Math.min(minY, py);
-      maxY = Math.max(maxY, py);
-    }
-  }
-  const { width, height } = ctx.canvas;
-  const scale = Math.min(zoom, (width - 6) / (maxX - minX), (height - 6) / (maxY - minY));
-  ctx.resetTransform();
+// A horizontal rule unfolds into a twisted ribbon as the reader scrolls.
+// Project the threads in perspective. At rest the canvas is cleared and
+// the original CSS rule takes over, including without JS or in reduced motion.
+function paintRibbon(ctx, width, height, phase, lift) {
+  const { sin, cos, PI } = Math;
+  const steps = width > 600 ? 128 : 72;
+  const threads = width > 600 ? 42 : 28;
+  const span = width > 600 ? 11.3 : 8.8;
   ctx.clearRect(0, 0, width, height);
-  ctx.translate((width - scale * (maxX + minX)) / 2, (height - scale * (maxY + minY)) / 2);
-  ctx.scale(scale, scale);
-  // A one-pixel hairline avoids expensive wide stroke joins on high-DPI screens.
-  ctx.lineWidth = Math.min(0.018, 0.998 / scale);
-  ctx.strokeStyle = "#123ac3";
-
-  // Paint only the front half of each ring, from the back of the knot towards the viewer.
-  mesh.sort((a, b) => a.depth - b.depth);
-  for (const ring of mesh) {
-    const { xy: p, start, next } = ring;
-    const q = next.xy;
-    ctx.fillStyle = fillColors[Math.round(16 + 4 * ring.depth)];
+  ctx.strokeStyle = "#1638ac";
+  ctx.lineWidth = 0.85;
+  for (let j = 0; j < threads; j++) {
+    const v = (2 * j) / (threads - 1) - 1;
+    ctx.globalAlpha = (0.2 + (v + 1) * 0.14) * lift;
     ctx.beginPath();
-    ctx.moveTo(p[start], p[start + 1]);
-    for (let j = 2; j <= sides; j += 2) {
-      const i = (start + j) % (2 * sides);
-      ctx.lineTo(p[i], p[i + 1]);
-    }
-    for (let j = sides; j >= 0; j -= 2) {
-      const i = (start + j) % (2 * sides);
-      ctx.lineTo(q[i], q[i + 1]);
-    }
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(p[start], p[start + 1]);
-    for (let j = 2; j <= sides; j += 2) {
-      const i = (start + j) % (2 * sides);
-      ctx.lineTo(p[i], p[i + 1]);
-    }
-    for (let j = 0; j <= sides; j += 2) {
-      const i = (start + j) % (2 * sides);
-      ctx.moveTo(p[i], p[i + 1]);
-      ctx.lineTo(q[i], q[i + 1]);
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const a = u * span + phase;
+      const taper = sin(u * PI);
+      const twist = 1.6 * cos(4.3 * u - phase * 0.4) + 0.9 * sin(6.7 * u + phase * 0.5);
+      const depth = (v * cos(twist) + sin(a * 1.35) * 0.38) * taper;
+      const projection = 1 / (1 - 0.15 * depth);
+      const wave = 0.46 * sin(a + 0.6 * v) + 0.48 * v * sin(twist) + 0.12 * sin(1.65 * a + v);
+      const x = width * (0.5 + (u - 0.5) * projection);
+      const y = height * (0.5 + 0.39 * wave * taper * lift * projection);
+      ctx.lineTo(x, y);
     }
     ctx.stroke();
   }
 }
 
-// Rendering runs on the same schedule in a worker and in the compatibility path.
-function createRenderer(surface) {
-  const ctx = surface.getContext("2d");
-  if (!ctx) throw new Error("2D canvas unavailable");
-  let view,
-    mesh,
-    frame,
-    lastTime = 0,
-    phase = 0,
-    dirty = true;
-  let interval = 1000 / 30;
-  let averageCost = 0;
-
-  function tick(now) {
-    const elapsed = now - lastTime;
-    if (dirty || elapsed >= interval - 1) {
-      if (lastTime && view.moving) phase += Math.min(elapsed, 70) * 0.00042;
-      const figure = figures[view.index];
-      const [x, y, z] = figure.angles;
-      const start = performance.now();
-      render(
-        ctx,
-        mesh,
-        [
-          x + view.pitch + 0.24 * sin(phase),
-          y + view.yaw + 0.25 * sin(phase * 0.71),
-          z + 0.27 * sin(phase * 0.9),
-        ],
-        surface.width / (2 * figure.size),
-      );
-      // Smooth out single slow frames. Restore the usual rate after load drops.
-      averageCost += (Math.min(performance.now() - start, 50) - averageCost) / 10;
-      if (averageCost > 16) interval = 1000 / 20;
-      else if (averageCost < 11) interval = 1000 / 30;
-      lastTime = now;
-      dirty = false;
-    }
-    frame = view.moving ? requestAnimationFrame(tick) : null;
-  }
-
-  return function updateView(next) {
-    if (next.index !== view?.index) mesh = makeTube(figures[next.index]);
-    if (next.reset) phase = 0;
-    if (next.width !== view?.width) {
-      surface.width = next.width;
-      surface.height = Math.round(next.width * 0.85);
-    }
-    if (next.moving !== view?.moving || next.reset) lastTime = 0;
-    dirty ||=
-      next.reset || next.width !== view?.width || next.pitch !== view?.pitch || next.yaw !== view?.yaw;
-    view = next;
-    if (!view.visible || (!dirty && !view.moving)) {
-      cancelAnimationFrame(frame);
-      frame = null;
-      lastTime = 0;
-    } else if (!frame) {
-      frame = requestAnimationFrame(tick);
-    }
-  };
-}
-
-// Transfer the small canvas when supported. Only user input and visibility
-// changes cross the thread boundary. The rest of the page never waits for a frame.
-function attachViewer() {
-  const drawing = document.querySelector(".drawing");
-  const canvas = drawing.querySelector("canvas");
+function scrollArt() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const toggle = document.querySelector("#motion");
-  const caption = document.querySelector("#caption");
-  const controls = document.querySelector("#controls");
-  let index = 0,
-    pitch = 0,
-    yaw = 0,
-    width = 0;
-  let auto = !reduced.matches,
-    visible = false,
-    drag = null;
-  let send, worker;
-  canvas.hidden = false;
-  canvas.tabIndex = 0;
-  controls.hidden = false;
-
-  function update(reset = false) {
-    send({
-      index,
-      pitch,
-      yaw,
-      width,
-      reset,
-      moving: auto && !drag,
-      visible: visible && !document.hidden && width > 0,
-    });
+  const strips = Array.from(document.querySelectorAll(".horizon"), (element, index) => ({
+    element,
+    index,
+    ctx: element.querySelector("canvas").getContext("2d"),
+  })).filter((strip) => strip.ctx);
+  const visible = new Set();
+  let frame = 0,
+    last = 0,
+    lift = 0,
+    lastScroll = -Infinity;
+  let position = scrollY,
+    phase = position * 0.007;
+  function clear({ element, ctx }) {
+    if (!element.classList.contains("active")) return;
+    element.classList.remove("active");
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   }
-  function useLocalRenderer() {
-    worker?.terminate();
-    const local = canvas.cloneNode();
-    canvas.replaceWith(local);
-    if (!local.getContext("2d")) {
-      const img = new Image();
-      img.src = "assets/trefoil.webp";
-      img.alt = "Blue wireframe drawing of a trefoil knot";
-      local.replaceWith(img);
-      controls.hidden = true;
-      send = () => {};
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = last = lift = 0;
+    phase = scrollY * 0.007;
+    visible.forEach(clear);
+  }
+
+  function draw(now) {
+    const dt = last ? Math.min(50, now - last) : 16;
+    last = now;
+    const age = Math.max(0, now - lastScroll);
+    const target = age < 105 ? 1 : 0;
+    lift += (target - lift) * (1 - Math.exp(-dt / (target ? 60 : 115)));
+    phase += (scrollY * 0.007 - phase) * (1 - Math.exp(-dt / 70));
+    if (lift < 0.015 && !target) {
+      stop();
       return;
     }
-    send = createRenderer(local);
-    update(true);
-  }
-  if (
-    window.Worker &&
-    window.OffscreenCanvas &&
-    canvas.transferControlToOffscreen &&
-    location.protocol !== "file:"
-  ) {
-    try {
-      worker = new Worker(document.currentScript.src);
-      worker.onerror = useLocalRenderer;
-      const surface = canvas.transferControlToOffscreen();
-      worker.postMessage({ surface }, [surface]);
-      send = (state) => worker.postMessage(state);
-    } catch {
-      useLocalRenderer();
+    for (const { element, ctx, index } of visible) {
+      element.classList.add("active");
+      const { width, height } = ctx.canvas;
+      const density = Math.min(2, window.devicePixelRatio || 1);
+      ctx.setTransform(density, 0, 0, density, 0, 0);
+      paintRibbon(ctx, width / density, height / density, phase + index * 2.13, lift);
     }
-  } else {
-    useLocalRenderer();
+    frame = requestAnimationFrame(draw);
   }
-  function resize() {
-    // Limit raster work independently of screen resolution.
-    width = Math.min(540, Math.round(drawing.clientWidth * Math.min(devicePixelRatio || 1, 2)));
-    update();
+  function onScroll() {
+    if (position === scrollY) return;
+    position = scrollY;
+    if (reduced.matches || document.hidden || !visible.size) {
+      phase = position * 0.007;
+      return;
+    }
+    lastScroll = performance.now();
+    if (!frame) frame = requestAnimationFrame(draw);
   }
-  function selectFigure(step) {
-    index = (index + step + figures.length) % figures.length;
-    pitch = yaw = 0;
-    caption.textContent = "Fig. " + (index + 1) + " — " + figures[index].name;
-    update(true);
-  }
-  function setMotion(value) {
-    auto = value;
-    toggle.title = auto ? "Pause animation" : "Play animation";
-    toggle.setAttribute("aria-label", toggle.title);
-    toggle.querySelector("use").setAttribute("href", auto ? "#pause" : "#play");
-    update();
-  }
-  function rotate(dx, dy) {
-    yaw += dx;
-    pitch -= dy;
-    update();
-  }
-  document.querySelector("#prev").addEventListener("click", () => selectFigure(-1));
-  document.querySelector("#next").addEventListener("click", () => selectFigure(1));
-  toggle.addEventListener("click", () => setMotion(!auto));
-  drawing.addEventListener("keydown", (event) => {
-    const step = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[
-      event.key
-    ];
-    if (step) rotate(...step);
-    else if (event.key === " ") setMotion(!auto);
-    else if (event.key === "Home") selectFigure(0);
-    else return;
-    event.preventDefault();
-  });
-  drawing.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
-    drawing.setPointerCapture(event.pointerId);
-    drag = event;
-    update();
-  });
-  drawing.addEventListener("pointermove", (event) => {
-    if (drag?.pointerId !== event.pointerId) return;
-    rotate((event.clientX - drag.clientX) * 0.009, (event.clientY - drag.clientY) * 0.009);
-    drag = event;
-  });
-  drawing.addEventListener("lostpointercapture", () => {
-    drag = null;
-    update();
-  });
-
-  reduced.addEventListener("change", () => setMotion(!reduced.matches));
-  document.addEventListener("visibilitychange", () => update());
-  new ResizeObserver(resize).observe(drawing);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    update();
-  }).observe(drawing);
-  resize();
-  setMotion(auto);
-}
-
-if (typeof document === "undefined") {
-  let update;
-  self.onmessage = ({ data }) => {
-    if (data.surface) update = createRenderer(data.surface);
-    else update(data);
-  };
-} else {
-  attachViewer();
-  const clock = document.querySelector("#clock");
-  const dhaka = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Dhaka",
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-  function updateClock() {
-    const now = new Date();
-    clock.dateTime = now.toISOString();
-    clock.textContent = dhaka.format(now);
-    clock.hidden = false;
-    setTimeout(updateClock, 60050 - (Date.now() % 60000));
-  }
-  updateClock();
-
-  const copy = document.querySelector("#copy");
-  if (navigator.clipboard) {
-    copy.hidden = false;
-    let timer;
-    copy.addEventListener("click", async () => {
-      const mail = document.querySelector("#email");
-      const notice = document.querySelector("#notice");
-      try {
-        await navigator.clipboard.writeText(mail.textContent);
-        notice.textContent = "Copied";
-      } catch {
-        getSelection().selectAllChildren(mail);
-        notice.textContent = "Address selected. Use Copy to save it.";
+  const visibility = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const strip = strips.find((s) => s.element === entry.target);
+      if (entry.isIntersecting) visible.add(strip);
+      else {
+        visible.delete(strip);
+        clear(strip);
       }
-      clearTimeout(timer);
-      timer = setTimeout(() => (notice.textContent = ""), 2500);
-    });
-  }
+    }
+    if (!visible.size) stop();
+  });
+  const size = new ResizeObserver((entries) => {
+    const density = Math.min(2, devicePixelRatio || 1);
+    for (const { target, contentRect } of entries) {
+      const canvas = target.querySelector("canvas");
+      canvas.width = Math.round(contentRect.width * density);
+      canvas.height = Math.round(contentRect.height * density);
+    }
+  });
+  strips.forEach(({ element }) => {
+    visibility.observe(element);
+    size.observe(element);
+  });
+  document.addEventListener("visibilitychange", stop);
+  reduced.addEventListener("change", stop);
+  addEventListener("scroll", onScroll, { passive: true });
 }
+if ("IntersectionObserver" in window && "ResizeObserver" in window) scrollArt();

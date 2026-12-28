@@ -17,18 +17,18 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=4" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=5" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nirjhar Das, software engineer in Dhaka, beside a blue wireframe trefoil knot."
+      content="Nirjhar Das, software engineer in Dhaka, above a flowing blue ribbon."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script defer src="main.js?v=4"></script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script defer src="main.js?v=5"></script>
   </head>
   <body id="home">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,10 +38,6 @@
         <path d="m3 6 9 7 9-7" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3" /></symbol>
-      <symbol id="play" viewBox="0 0 24 24">
-        <path d="M6 4l13 8-13 8Z" fill="currentColor" stroke="none" />
-      </symbol>
     </svg>
     <a class="skip" href="#about">Skip to content</a>
     <header>
@@ -97,39 +93,9 @@
             </li>
           </ul>
         </div>
-        <figure aria-label="Mathematical drawings">
-          <div class="drawing">
-            <noscript
-              ><img
-                width="800"
-                height="680"
-                src="assets/trefoil.webp"
-                alt="Blue wireframe drawing of a trefoil knot"
-            /></noscript>
-            <canvas
-              hidden
-              aria-label="Rotate the drawing with the arrow keys or drag it"
-              role="img"
-              title="Drag to rotate"
-            ></canvas>
-          </div>
-          <figcaption>
-            <span id="caption" aria-live="polite">Fig. 1 — Trefoil knot</span>
-            <div id="controls" hidden>
-              <button id="prev" aria-label="Previous figure" title="Previous figure">
-                <svg aria-hidden="true"><use href="#arrow" /></svg>
-              </button>
-              <button id="motion" aria-label="Pause animation" title="Pause animation">
-                <svg aria-hidden="true"><use href="#pause" /></svg>
-              </button>
-              <button id="next" aria-label="Next figure" title="Next figure">
-                <svg aria-hidden="true"><use href="#arrow" /></svg>
-              </button>
-            </div>
-          </figcaption>
-        </figure>
       </div>
 
+      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="experience" aria-labelledby="work-title">
         <h2 id="work-title">Experience</h2>
         <div>
@@ -213,6 +179,7 @@
         </div>
       </section>
 
+      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
         <div>
@@ -318,6 +285,7 @@
         </div>
       </section>
 
+      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="research" aria-labelledby="research-title">
         <h2 id="research-title">Research</h2>
         <div>
@@ -389,6 +357,7 @@
         </div>
       </section>
 
+      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div>
