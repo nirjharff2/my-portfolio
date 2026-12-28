@@ -28,12 +28,20 @@
   display: none !important;
 }
 body {
-  margin: auto;
-  width: min(86%, 1060px);
+  margin: 0;
+  --content: min(86%, 1060px);
   color: var(--ink);
   background: var(--paper);
   font: 1.2rem/1.56 var(--serif);
   -webkit-text-size-adjust: 100%;
+}
+header,
+footer,
+main > section,
+.intro,
+.narrative {
+  width: var(--content);
+  margin-inline: auto;
 }
 h1,
 h2,
@@ -170,7 +178,7 @@ nav .resume {
 }
 
 .intro {
-  padding: clamp(3.7rem, 6.5vw, 5.65rem) 0 1.8rem;
+  padding: clamp(2.6rem, 4.2vw, 4.3rem) 0;
 }
 .bio {
   display: grid;
@@ -223,35 +231,17 @@ h1 {
   height: 1.18em;
   margin-right: 0.2rem;
 }
-/* Space belongs to the divider even when no animation is running. */
-.horizon {
-  position: relative;
-  height: clamp(5.5rem, 9vw, 7.25rem);
-  pointer-events: none;
-  contain: strict;
+section + section {
+  border-top: 1px solid var(--rule);
 }
-.horizon::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 1px;
-  top: 50%;
-  background: var(--rule);
-}
-.horizon canvas {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.horizon.active::before {
-  opacity: 0;
+#flight[hidden] + section {
+  border-top: 1px solid var(--rule);
 }
 section {
   display: grid;
   grid-template-columns: 29% minmax(0, 1fr);
-  padding: 1.25rem 0;
+  padding: clamp(3.5rem, 6vw, 5.2rem) 0;
+  scroll-margin-top: -1.2rem;
 }
 h2 {
   font-size: clamp(2rem, 2.75vw, 2.45rem);
@@ -401,7 +391,7 @@ footer {
 
 @media (max-width: 1020px) {
   body {
-    width: 89%;
+    --content: 89%;
   }
   .bio .profiles {
     column-gap: 0.85rem;
@@ -430,7 +420,7 @@ footer {
 }
 @media (max-width: 850px) {
   .intro {
-    padding: 2.65rem 0 0.55rem;
+    padding: 2.15rem 0 2.25rem;
   }
   .bio {
     display: block;
@@ -448,15 +438,12 @@ footer {
     line-height: 1.4;
   }
   section {
-    padding: 0.45rem 0;
-  }
-  .horizon {
-    height: 5rem;
+    padding: 2.8rem 0;
   }
 }
 @media (max-width: 800px) {
   body {
-    width: 90%;
+    --content: 90%;
   }
   nav,
   .local {
@@ -488,7 +475,7 @@ footer {
 }
 @media (max-width: 690px) {
   body {
-    width: min(88%, 31rem);
+    --content: min(88%, 31rem);
     font-size: 1.115rem;
     line-height: 1.5;
   }
@@ -569,16 +556,282 @@ footer {
     width: 100%;
   }
 }
+/* Three illustrated views share the same scroll track. All the project
+   information is available below even when the track is disabled. */
+#flight {
+  height: 295vh;
+  height: 295svh;
+  scroll-margin-top: -1.5rem;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  contain: paint;
+  isolation: isolate;
+  background: #0a1025;
+  color: #fffaf0;
+}
+.view,
+.shade,
+.scene,
+.plane,
+.scene img {
+  position: absolute;
+  pointer-events: none;
+}
+.view {
+  width: max(100%, 166.667vh);
+  width: max(100%, 166.667svh);
+  aspect-ratio: 5/3;
+  left: 72%;
+  top: 32%;
+  transform: translate(-72%, -32%);
+}
+.scene,
+.shade {
+  inset: 0;
+}
+.twilight {
+  position: absolute;
+  inset: 0;
+  background: #0a1025;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+.scene {
+  overflow: hidden;
+  background: #0c162f;
+}
+.scene:not(:first-child) {
+  opacity: 0;
+}
+.scene img {
+  width: 100%;
+  height: auto;
+  bottom: 0;
+  left: 0;
+  display: block;
+  transform-origin: 71% calc(100% - var(--horizon));
+  will-change: transform;
+}
+.shade {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 9, 26, 0.87),
+      rgba(6, 11, 32, 0.71) 32%,
+      rgba(7, 11, 29, 0.66) 44%,
+      transparent 65%
+    ),
+    linear-gradient(0deg, rgba(5, 10, 28, 0.96), rgba(5, 10, 28, 0.61) 9%, transparent 19%);
+}
+.plane {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.narrative {
+  position: relative;
+  height: 100%;
+  display: grid;
+  align-items: center;
+}
+.scenes {
+  display: grid;
+  width: min(29rem, 45%);
+  transform: translateY(-9%);
+}
+.caption {
+  grid-area: 1/1;
+  align-self: center;
+  text-wrap: pretty;
+}
+.caption span {
+  font: 460 0.8rem/1.25 var(--mono);
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+.caption h2 {
+  margin: 1.1rem 0 1.2rem;
+  font-size: clamp(2.8rem, 4.28vw, 4.55rem);
+  letter-spacing: -0.042em;
+  line-height: 1.02;
+  padding: 0;
+}
+.caption p {
+  font: 410 clamp(1.03rem, 1.25vw, 1.25rem)/1.55 var(--sans);
+  max-width: 37ch;
+  color: #f2f1f5;
+}
+.waypoints {
+  position: absolute;
+  bottom: clamp(1.2rem, 5svh, 3.9rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 420 0.9rem/1.4 var(--sans);
+}
+.waypoints [role="group"] {
+  display: flex;
+  gap: 6px;
+}
+.waypoints button,
+.waypoints a {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 44px;
+}
+.waypoints button {
+  position: relative;
+  font: 450 0.82rem var(--mono);
+  width: 46px;
+  opacity: 0.72;
+}
+.waypoints button::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.52;
+}
+.waypoints button[aria-pressed="true"],
+.waypoints button:hover {
+  opacity: 1;
+}
+.waypoints button[aria-pressed="true"]::after {
+  height: 2px;
+  opacity: 1;
+}
+.waypoints a {
+  text-decoration: none;
+}
+.waypoints a:hover {
+  text-decoration: underline;
+}
+.waypoints :focus-visible {
+  outline-color: currentColor;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 690px) and (orientation: portrait) {
+  .view {
+    width: max(100%, 104svh);
+    top: 0;
+    transform: translateX(-72%);
+  }
+  .shade {
+    background: linear-gradient(
+      180deg,
+      transparent 35%,
+      rgba(4, 9, 26, 0.17) 44%,
+      rgba(8, 13, 33, 0.94) 58%,
+      #080d21 62%
+    );
+  }
+  .narrative {
+    align-items: end;
+  }
+  .scenes {
+    width: 100%;
+    margin-bottom: clamp(6rem, 13svh, 9.5rem);
+    transform: none;
+  }
+  .caption {
+    align-self: end;
+  }
+  .caption h2 {
+    font-size: clamp(2.4rem, min(8.8vw, 6.5svh), 4.4rem);
+    margin: 0.6rem 0 0.95rem;
+  }
+  .caption span {
+    font-size: 0.72rem;
+  }
+  .caption p {
+    font-size: clamp(0.97rem, 2svh, 1.14rem);
+    line-height: 1.44;
+  }
+  .waypoints {
+    bottom: max(1rem, 3.1svh);
+    font-size: 0.8rem;
+  }
+  .waypoints button {
+    width: 40px;
+  }
+}
+@media (max-height: 620px) {
+  .waypoints {
+    bottom: 0.8rem;
+    font-size: 0.78rem;
+  }
+  .caption span {
+    font-size: 0.7rem;
+  }
+  .caption h2 {
+    font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+    margin: 0.4rem 0 0.65rem;
+  }
+  .caption p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .scenes {
+    transform: translateY(-12%);
+    width: 51%;
+  }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  .scenes {
+    width: 100%;
+    transform: none;
+    margin-bottom: 4.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 315px), (max-width: 310px) {
+  #flight {
+    display: none;
+  }
+  #flight + section {
+    border-top: 1px solid var(--rule);
+  }
+}
+.caption {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity 0.12s ease-in,
+    transform 0.15s ease-in;
+  pointer-events: none;
+}
+.caption.current {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.18s 0.07s ease-out,
+    transform 0.22s 0.055s ease-out;
+  pointer-events: auto;
+}
+
 @media print {
   body {
-    width: 100%;
+    --content: 100%;
     background: white;
     font-size: 11pt;
   }
   header,
   nav,
   footer,
-  .horizon,
+  #flight,
   details,
   #copy,
   #notice {

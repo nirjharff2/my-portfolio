@@ -17,18 +17,18 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=5" />
+    <meta property="og:image" content="https://nirjharff2.github.io/my-portfolio/assets/preview.jpg?v=6" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nirjhar Das, software engineer in Dhaka, above a flowing blue ribbon."
+      content="Nirjhar Das, software engineer in Dhaka, with a paper plane flying over the city at dusk."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script defer src="main.js?v=5"></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script defer src="main.js?v=6"></script>
   </head>
   <body id="home">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -71,10 +71,7 @@
             I’m a software engineer at <a href="#experience">SmartSeed Tech</a>. I build backend services in
             Go and automate testing, deployment and monitoring.
           </p>
-          <p>
-            I also run a <a href="#agent-infrastructure">software factory</a> on a Linux VPS. When a run
-            stops, I hear about it on Telegram.
-          </p>
+          <p>I also run a <a href="#agent-infrastructure">software factory</a> on a Linux VPS.</p>
           <ul class="profiles" aria-label="Contact and profiles">
             <li>
               <a href="mailto:nirjharff2@gmail.com"
@@ -95,7 +92,67 @@
         </div>
       </div>
 
-      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
+      <div id="flight" role="region" aria-label="How my software factory works" hidden>
+        <div class="stage">
+          <div class="view" aria-hidden="true"></div>
+          <template id="landscapes">
+            <div class="scene">
+              <img src="assets/roofs-sky.webp" fetchpriority="high" alt="" />
+              <img src="assets/roofs-city.webp" alt="" />
+              <img src="assets/roofs-power.webp" alt="" />
+            </div>
+            <div class="scene">
+              <img src="assets/metro-sky.webp" alt="" />
+              <img src="assets/metro-towers.webp" alt="" />
+              <img class="train" src="assets/metro-train.webp" alt="" />
+              <img src="assets/metro-rail.webp" alt="" />
+            </div>
+            <div class="scene">
+              <img src="assets/river-sky.webp" alt="" />
+              <img src="assets/river-shore.webp" alt="" />
+            </div>
+          </template>
+          <div class="twilight"></div>
+          <div class="shade"></div>
+          <canvas class="plane" aria-hidden="true"></canvas>
+          <div class="narrative">
+            <div class="scenes">
+              <div class="caption">
+                <span>Software Factory</span>
+                <h2>I start with a spec.</h2>
+                <p>
+                  My runner picks one small task from the spec. A coding agent works on it in a new branch.
+                </p>
+              </div>
+              <div class="caption">
+                <span>Code review</span>
+                <h2>Did it do what I asked?</h2>
+                <p>
+                  Even after the tests pass, a second agent can reject a change that misses a requirement.
+                </p>
+              </div>
+              <div class="caption">
+                <span>Telegram</span>
+                <h2>My phone buzzes.</h2>
+                <p>
+                  If the same rejected code comes back, the runner stops. My bot sends me an alert so I can
+                  step in.
+                </p>
+              </div>
+            </div>
+            <div class="waypoints">
+              <div role="group" aria-label="Jump to a scene">
+                <button type="button" aria-label="01. Software Factory" aria-pressed="true">01</button>
+                <button type="button" aria-label="02. Code review" aria-pressed="false">02</button>
+                <button type="button" aria-label="03. Telegram" aria-pressed="false">03</button>
+              </div>
+              <a href="#experience"
+                >Skip to experience <svg class="down" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
       <section id="experience" aria-labelledby="work-title">
         <h2 id="work-title">Experience</h2>
         <div>
@@ -179,7 +236,6 @@
         </div>
       </section>
 
-      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
         <div>
@@ -285,7 +341,6 @@
         </div>
       </section>
 
-      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="research" aria-labelledby="research-title">
         <h2 id="research-title">Research</h2>
         <div>
@@ -357,7 +412,6 @@
         </div>
       </section>
 
-      <div class="horizon" aria-hidden="true"><canvas></canvas></div>
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div>
