@@ -27,8 +27,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=6" />
-    <script defer src="main.js?v=6"></script>
+    <link rel="stylesheet" href="style.css?v=7" />
+    <script defer src="main.js?v=7"></script>
   </head>
   <body id="home">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -42,16 +42,18 @@
     <a class="skip" href="#about">Skip to content</a>
     <header>
       <div class="local">
-        <a href="#home" aria-label="Nirjhar Das, home"
+        <a href="#about" aria-label="Nirjhar Das, home"
           ><img src="assets/nd.svg" alt="" width="31" height="31"
         /></a>
         <span>Dhaka, Bangladesh</span>
         <time id="clock" hidden></time>
       </div>
       <nav aria-label="Main">
+        <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
         <a
           class="resume"
           href="resume.pdf?v=4"
@@ -63,10 +65,13 @@
       </nav>
     </header>
 
-    <main>
-      <div class="intro" id="about">
+    <main id="deck" aria-label="Portfolio">
+      <section class="intro page" id="about" aria-labelledby="about-title" data-label="About">
+        <div class="intro-title">
+          <p class="eyebrow">Software Engineer · Dhaka, Bangladesh</p>
+          <h1 id="about-title">Nirjhar<br /> Das<span class="dot">.</span></h1>
+        </div>
         <div class="bio">
-          <h1>Nirjhar Das</h1>
           <p>
             I’m a software engineer at <a href="#experience">SmartSeed Tech</a>. I build backend services in
             Go and automate testing, deployment and monitoring.
@@ -90,70 +95,8 @@
             </li>
           </ul>
         </div>
-      </div>
-
-      <div id="flight" role="region" aria-label="How my software factory works" hidden>
-        <div class="stage">
-          <div class="view" aria-hidden="true"></div>
-          <template id="landscapes">
-            <div class="scene">
-              <img src="assets/roofs-sky.webp" fetchpriority="high" alt="" />
-              <img src="assets/roofs-city.webp" alt="" />
-              <img src="assets/roofs-power.webp" alt="" />
-            </div>
-            <div class="scene">
-              <img src="assets/metro-sky.webp" alt="" />
-              <img src="assets/metro-towers.webp" alt="" />
-              <img class="train" src="assets/metro-train.webp" alt="" />
-              <img src="assets/metro-rail.webp" alt="" />
-            </div>
-            <div class="scene">
-              <img src="assets/river-sky.webp" alt="" />
-              <img src="assets/river-shore.webp" alt="" />
-            </div>
-          </template>
-          <div class="twilight"></div>
-          <div class="shade"></div>
-          <canvas class="plane" aria-hidden="true"></canvas>
-          <div class="narrative">
-            <div class="scenes">
-              <div class="caption">
-                <span>Software Factory</span>
-                <h2>I start with a spec.</h2>
-                <p>
-                  My runner picks one small task from the spec. A coding agent works on it in a new branch.
-                </p>
-              </div>
-              <div class="caption">
-                <span>Code review</span>
-                <h2>Did it do what I asked?</h2>
-                <p>
-                  Even after the tests pass, a second agent can reject a change that misses a requirement.
-                </p>
-              </div>
-              <div class="caption">
-                <span>Telegram</span>
-                <h2>My phone buzzes.</h2>
-                <p>
-                  If the same rejected code comes back, the runner stops. My bot sends me an alert so I can
-                  step in.
-                </p>
-              </div>
-            </div>
-            <div class="waypoints">
-              <div role="group" aria-label="Jump to a scene">
-                <button type="button" aria-label="01. Software Factory" aria-pressed="true">01</button>
-                <button type="button" aria-label="02. Code review" aria-pressed="false">02</button>
-                <button type="button" aria-label="03. Telegram" aria-pressed="false">03</button>
-              </div>
-              <a href="#experience"
-                >Skip to experience <svg class="down" aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <section id="experience" aria-labelledby="work-title">
+      </section>
+      <section class="page" id="experience" aria-labelledby="work-title" data-label="Experience">
         <h2 id="work-title">Experience</h2>
         <div>
           <article>
@@ -236,8 +179,8 @@
         </div>
       </section>
 
-      <section id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Selected projects</h2>
+      <section class="page" id="projects" aria-labelledby="projects-title" data-label="Software factory" data-depth>
+        <h2 id="projects-title">Automation<br /><span class="subheading">Selected projects</span></h2>
         <div>
           <article id="agent-infrastructure">
             <div class="heading">
@@ -287,6 +230,12 @@
               commands.
             </p>
           </article>
+        </div>
+      </section>
+
+      <section class="page" id="open-source" aria-labelledby="opensource-title" data-label="Open source">
+        <h2 id="opensource-title">Open source<br /><span class="subheading">Selected projects</span></h2>
+        <div>
           <article>
             <div class="heading">
               <h3>
@@ -341,7 +290,7 @@
         </div>
       </section>
 
-      <section id="research" aria-labelledby="research-title">
+      <section class="page" id="research" aria-labelledby="research-title" data-label="Research" data-depth>
         <h2 id="research-title">Research</h2>
         <div>
           <article>
@@ -412,7 +361,7 @@
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title">
+      <section class="page" id="contact" aria-labelledby="contact-title" data-label="Contact">
         <h2 id="contact-title">Contact</h2>
         <div>
           <p>
@@ -444,11 +393,15 @@
         </div>
       </section>
     </main>
-    <footer>
-      <span>© 2026 Nirjhar Das</span>
-      <a href="#home"
-        >Back to top <svg class="up" aria-hidden="true"><use href="#arrow" /></svg
-      ></a>
+    <footer class="footer">
+      <span class="copyright">© 2026 Nirjhar Das</span>
+      <div class="page-controls" id="page-controls" hidden aria-label="Page navigation">
+        <button id="previous" type="button" aria-label="Previous page"><svg class="left" aria-hidden="true"><use href="#arrow" /></svg><span>Previous</span></button>
+        <span id="counter" aria-live="polite"></span>
+        <button id="next" type="button" aria-label="Next page"><span>Next page</span><svg aria-hidden="true"><use href="#arrow" /></svg></button>
+      </div>
+      <a class="back-home" href="#about">Back to start</a>
     </footer>
   </body>
 </html>
+
