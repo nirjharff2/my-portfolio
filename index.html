@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Nirjhar Das — Software Engineer</title>
+    <title>Nirjhar Das — Software Engineer, DevOps &amp; Backend Systems</title>
     <meta
       name="description"
-      content="Nirjhar Das, software engineer in Dhaka. Go backend systems, DevOps, tools for coding agents and research on reviewer assignment."
+      content="Nirjhar Das is a software engineer in Dhaka working on Go services, PostgreSQL, Linux automation and CI/CD at SmartSeed Tech."
     />
     <meta name="theme-color" content="#fdfcf9" />
     <link rel="canonical" href="https://nirjharff2.github.io/my-portfolio/" />
-    <meta property="og:title" content="Nirjhar Das — Software Engineer" />
+    <meta property="og:title" content="Nirjhar Das — Software Engineer, DevOps &amp; Backend Systems" />
     <meta
       property="og:description"
-      content="I build Go services, automate infrastructure and run a software factory from Dhaka, Bangladesh."
+      content="I build Go services and automate testing and deployment. My Software Factory pipeline has merged 207 changes into the ThriveMedix Compliance Engine."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nirjharff2.github.io/my-portfolio/" />
@@ -62,7 +62,7 @@
         <a href="#contact">Contact</a>
         <a
           class="resume"
-          href="resume.pdf?v=4"
+          href="resume.pdf?v=5"
           target="_blank"
           rel="noopener"
           aria-label="Résumé (PDF, opens in new tab)"
@@ -74,15 +74,17 @@
     <main id="deck" aria-label="Portfolio">
       <section class="intro page" id="about" aria-labelledby="about-title" data-label="About">
         <div class="intro-title">
-          <p class="eyebrow">Software Engineer · Dhaka, Bangladesh</p>
+          <p class="eyebrow">Software Engineer, DevOps&nbsp;&amp;&nbsp;Backend&nbsp;Systems</p>
           <h1 id="about-title">Nirjhar<br /> Das<span class="dot">.</span></h1>
         </div>
         <div class="bio">
           <p>
-            I’m a software engineer at <a href="#experience">SmartSeed Tech</a>. I build backend services in
-            Go and automate testing, deployment and monitoring.
+            At <a href="#experience">SmartSeed Tech</a>, I build Go services and automate testing and deployment.
           </p>
-          <p>I also run a <a href="#agent-infrastructure">software factory</a> on a Linux VPS.</p>
+          <p>
+            My <a href="#agent-infrastructure">Software Factory</a> pipeline has merged 207 changes
+            into the ThriveMedix Compliance Engine.
+          </p>
           <ul class="profiles" aria-label="Contact and profiles">
             <li>
               <a href="mailto:nirjharff2@gmail.com" target="_blank" rel="noopener"
@@ -110,33 +112,39 @@
               <h3>SmartSeed Tech</h3>
               <span class="date">Oct 2026 – Present</span>
             </div>
-            <p class="role">Software Engineer <span>Remote · Connecticut, US</span></p>
+            <p class="role">Software Engineer <span>Remote contract · Connecticut, US</span></p>
             <p>
-              I replaced PHI Guard’s language model calls with rule checks and a named entity recognition
-              service. That cut infrastructure costs by 81%.
+              I replaced PHI Guard’s LLM calls with rules and named entity recognition, cutting
+              infrastructure costs by 81%.
             </p>
             <p>
-              I also rebuilt ThriveMedix Scan, a website audit prototype with 110 API routes and 1,072
-              automated tests. Docker Compose runs the Go API and PostgreSQL together.
+              I rebuilt ThriveMedix Scan, a website audit prototype with 110 API routes and 1,072 automated tests.
             </p>
             <details>
               <summary>Engineering notes</summary>
               <dl>
+                <dt>Software Factory</dt>
+                <dd>
+                  I built a pipeline that coordinates AI agents to plan, write, test and review code
+                  for the ThriveMedix Compliance Engine.
+                </dd>
                 <dt>PHI Guard</dt>
                 <dd>
                   The old model calls took 5–6 seconds. At the 95th percentile, the new rule checks took about
                   5 ms and the entity recognition service took at most 300 ms.
                 </dd>
+                <dt>ThriveMedix Scan</dt>
+                <dd>I packaged the Go API and PostgreSQL database together with Docker Compose.</dd>
                 <dt>SiteVault</dt>
                 <dd>
-                  I built an archive for JavaScript-rendered pages and their assets. Workers renew leases in
-                  PostgreSQL. When one stops sending heartbeats, another can finish the crawl. I added SSRF
-                  protections and integration tests for interrupted jobs.
+                  I built a PostgreSQL queue for archiving JavaScript-rendered pages. Workers renew their
+                  leases with heartbeats. If a worker crashes, another can resume the crawl when the lease
+                  expires. I added SSRF protections and integration tests for interrupted jobs.
                 </dd>
-                <dt>Governance</dt>
+                <dt>Approval workflows</dt>
                 <dd>
-                  A second click on “Approve” shouldn’t record a second decision. I made each request safe to
-                  retry and wrote the state change, audit record and outbox event in one transaction.
+                  I made approval writes idempotent so a second click on “Approve” can’t record a duplicate
+                  decision. Each transaction commits the state change, audit record and outbox event together.
                 </dd>
                 <dt>LookMass</dt>
                 <dd>
@@ -155,30 +163,26 @@
               Backend Architecture &amp; Engineering Intern <span>Remote · New York, US</span>
             </p>
             <p>
-              I reviewed about 200 Spring Boot endpoints for Shop Online New York. I found that 22 of 59 JPA
-              relationships crossed business domain boundaries and documented them in a peer-reviewed
-              handover.
+              I reviewed about 200 Java/Spring Boot endpoints. My peer-reviewed handover documented
+              how 22 of 59 JPA relationships crossed domain boundaries.
             </p>
           </article>
           <details id="skills" class="more">
             <summary>Technical skills</summary>
             <dl>
-              <dt>Backend engineering</dt>
+              <dt>Languages</dt>
+              <dd>Go (Golang), Python, SQL and C++.</dd>
+              <dt>Systems and CI/CD</dt>
+              <dd>Linux, systemd, Docker, Docker Compose, Git and GitHub Actions.</dd>
+              <dt>Data and networking</dt>
+              <dd>PostgreSQL, pgx, RabbitMQ, REST APIs, HTTP and WebSockets.</dd>
+              <dt>Monitoring and testing</dt>
               <dd>
-                Go, Python, SQL, REST APIs, background workers, role-based access control, idempotency and
-                transactional outboxes.
+                Prometheus, structured logging, unit and integration testing, Testcontainers and Go’s race detector.
               </dd>
-              <dt>Data and messaging</dt>
-              <dd>PostgreSQL, pgx and RabbitMQ.</dd>
-              <dt>DevOps and automation</dt>
+              <dt>Computer science fundamentals</dt>
               <dd>
-                Linux, systemd, Docker, Docker Compose, Git, GitHub Actions and Node.js workflows for coding
-                agents.
-              </dd>
-              <dt>Testing and monitoring</dt>
-              <dd>
-                Unit and integration tests, Testcontainers, Go race detection, Prometheus, structured logs and
-                health checks.
+                Data structures, algorithms, time complexity, operating systems and object-oriented design.
               </dd>
             </dl>
           </details>
@@ -194,9 +198,9 @@
               <span class="tech">Node.js · Linux · GitHub</span>
             </div>
             <p>
-              I built a runner that turns a specification into small pull requests. Separate AI agents plan,
-              write and review each change. The pipeline has merged 207 changes into the ThriveMedix
-              Compliance Engine.
+              I built a pipeline that turns a specification into small pull requests. AI agents plan,
+              write, test and review each change. The pipeline has merged 207 changes into the
+              ThriveMedix Compliance Engine.
             </p>
             <details>
               <summary>From specification to merge</summary>
@@ -227,14 +231,21 @@
           </article>
           <article>
             <div class="heading">
-              <h3>Telegram bot for VPS operations</h3>
+              <h3>Linux VPS Monitoring &amp; Automation</h3>
               <span class="tech">Python · systemd · Docker</span>
             </div>
             <p>
-              When a factory run stops, my bot sends me a Telegram alert. I can check memory and containers by
-              voice or text, read a daily summary and approve service restarts. Only my account can issue
-              commands.
+              My Python bot tracks memory usage and Docker container status on a Linux VPS. It watches
+              job logs and sends me a Telegram alert when a workflow stops.
             </p>
+            <details>
+              <summary>Recovery and access controls</summary>
+              <p>
+                I configured systemd to start the bot at boot and restart it after a crash. Only my account
+                can send voice or text commands, and I have to confirm each service restart.
+                The bot also sends a daily summary.
+              </p>
+            </details>
           </article>
         </div>
       </section>
@@ -245,6 +256,31 @@
           <article>
             <div class="heading">
               <h3>
+                <a href="https://github.com/nirjharff2/Order-placement-microservice" target="_blank" rel="noopener"
+                  >Order Placement Microservice <svg aria-hidden="true"><use href="#out" /></svg
+                ></a>
+              </h3>
+              <span class="tech">Go · PostgreSQL · RabbitMQ</span>
+            </div>
+            <p>
+              I built a Go API that stores monetary amounts as decimals in PostgreSQL and publishes order
+              events to RabbitMQ. I added Prometheus metrics, readiness checks and request IDs to trace failures.
+            </p>
+            <details>
+              <summary>Fixing a customer deletion bug</summary>
+              <p>
+                Deleting a customer with existing orders triggered an unhandled PostgreSQL constraint
+                error. I changed the API to return a conflict and added a Testcontainers regression test
+                for that case.
+              </p>
+              <p>
+                I also wrote a runbook for Docker setup, health checks and troubleshooting PostgreSQL and RabbitMQ.
+              </p>
+            </details>
+          </article>
+          <article>
+            <div class="heading">
+              <h3>
                 <a href="https://github.com/nirjharff2/marigold" target="_blank" rel="noopener"
                   >Marigold <svg aria-hidden="true"><use href="#out" /></svg
                 ></a>
@@ -252,25 +288,17 @@
               <span class="tech">Go · PostgreSQL · GitHub Actions</span>
             </div>
             <p>
-              My open-source invitation editor keeps names and dates intact during AI edits. The layout engine
-              wraps Bangla and Latin text without splitting character clusters. Every push runs static
-              analysis and Go’s race detector.
+              For Marigold’s invitation editor, I built a PostgreSQL queue that retries failed jobs with
+              backoff and recovers stalled jobs. GitHub Actions runs static checks and tests with Go’s
+              race detector on every push.
             </p>
-          </article>
-          <article>
-            <div class="heading">
-              <h3>
-                <a href="https://github.com/nirjharff2/Order-placement-microservice" target="_blank" rel="noopener"
-                  >Order placement service <svg aria-hidden="true"><use href="#out" /></svg
-                ></a>
-              </h3>
-              <span class="tech">Go · PostgreSQL · RabbitMQ</span>
-            </div>
-            <p>
-              The API validates buyers, stores exact decimal amounts and publishes order events to RabbitMQ. I
-              added Prometheus metrics, request IDs and readiness probes, then tested the database with
-              Testcontainers.
-            </p>
+            <details>
+              <summary>Editing in Bangla and English</summary>
+              <p>
+                The editor preserves names and dates during AI edits. Its layout engine wraps Bangla and
+                Latin text without splitting character clusters.
+              </p>
+            </details>
           </article>
           <details class="more">
             <summary>More projects</summary>
@@ -387,7 +415,7 @@
               ></a>
             </li>
             <li>
-              <a href="resume.pdf?v=4" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in new tab)"
+              <a href="resume.pdf?v=5" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in new tab)"
                 >Résumé (PDF) <svg aria-hidden="true"><use href="#out" /></svg
               ></a>
             </li>
