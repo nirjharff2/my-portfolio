@@ -33,7 +33,6 @@ if(navigator.clipboard){
 // animate, using compositor-friendly transforms and opacity; no canvas loop,
 // scroll listener, rendering library or scene images are needed.
 const pages=[...document.querySelectorAll("#deck > .page")];
-const deck=document.querySelector("#deck");
 const controls=document.querySelector("#page-controls");
 const previous=document.querySelector("#previous");
 const next=document.querySelector("#next");
@@ -61,6 +60,30 @@ function stopMotion(){
   animations=[];
   for(const page of pages) page.classList.remove("transitioning");
 }
+function sweep(from,to,direction){
+  // Rotate the two faces around one moving edge so their text never crosses.
+  const narrow=matchMedia("(max-width: 780px)").matches;
+  const turn=narrow?58:64;
+  const timing={duration:narrow?480:540,easing:"cubic-bezier(.36,.04,.18,1)",fill:"both"};
+  const face=(edge,angle,center)=>(
+    `translate3d(${direction*edge}%,0,0) rotateY(${direction*angle}deg) translateX(${direction*center}%)`
+  );
+  from.classList.add("transitioning");
+  animations=[
+    from.animate([
+      {transform:face(50,0,-50),opacity:1},
+      {transform:face(-50,-turn,-50),opacity:.62}
+    ],timing),
+    to.animate([
+      {transform:face(50,turn,50),opacity:.72},
+      {transform:face(-50,0,50),opacity:1}
+    ],timing)
+  ];
+  const id=transitionId;
+  Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
+    if(id===transitionId)stopMotion();
+  });
+}
 function syncControls(){
   previous.disabled=edgePrevious.disabled=current===0;
   const last=current===pages.length-1;
@@ -82,9 +105,12 @@ function show(index,{animate=true,focus=false,target=null}={}){
     if(focus)pages[index].focus({preventScroll:true});
     return;
   }
-  stopMotion();
   const old=pages[current],page=pages[index],direction=current<index?1:-1;
   const canAnimate=animate&&old&&!reduce.matches&&typeof page.animate==="function";
+  // A quick change of direction can retrace the current sweep without a jump.
+  const reversing=canAnimate&&page.classList.contains("transitioning")&&
+    animations.every(a=>a.playState==="running");
+  if(!reversing)stopMotion();
   current=index;
   for(const item of pages){
     item.classList.toggle("active",item===page);
@@ -92,32 +118,15 @@ function show(index,{animate=true,focus=false,target=null}={}){
     if(item===page)item.removeAttribute("aria-hidden");
     else item.setAttribute("aria-hidden","true");
   }
-  page.scrollTop=0;
+  if(!reversing)page.scrollTop=0;
   syncControls();
   if(focus)page.focus({preventScroll:true});
   if(target)target.scrollIntoView({block:"start"});
-  if(!canAnimate)return;
-  old.classList.add("transitioning");
-  const depth=old.hasAttribute("data-depth")||page.hasAttribute("data-depth");
-  const narrow=matchMedia("(max-width: 780px)").matches;
-  const tilt=depth?(narrow?3:12):0;
-  const distance=depth?(narrow?80:64):100;
-  const duration=depth?360:280;
-  const options={duration,easing:"cubic-bezier(.22,.75,.23,1)",fill:"both"};
-  const transform=(x,angle,z=0)=>`translate3d(${x}%,0,${z}px) rotateY(${angle}deg)`;
-  const outgoing=old.animate([
-    {transform:transform(0,0),opacity:1},
-    {transform:transform(-direction*distance,direction*tilt,depth?-60:0),opacity:0}
-  ],options);
-  const incoming=page.animate([
-    {transform:transform(direction*distance,-direction*tilt,depth?-70:0),opacity:0},
-    {transform:transform(0,0),opacity:1}
-  ],options);
-  animations=[outgoing,incoming];
-  const id=transitionId;
-  Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
-    if(id===transitionId)stopMotion();
-  });
+  if(reversing){
+    page.classList.remove("transitioning");
+    old.classList.add("transitioning");
+    for(const animation of animations)animation.reverse();
+  }else if(canAnimate)sweep(old,page,direction);
 }
 function navigate(index,hash=null,focus=true){
   if(index<0||index>=pages.length)return;
