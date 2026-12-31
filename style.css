@@ -176,9 +176,8 @@ footer{padding:.9rem 0;min-height:4.9rem;gap:1rem;color:var(--secondary);border-
   article{break-inside:avoid}
 }
 
-/* Quiet, inset-looking dividers between navigation controls.
-   Pseudo-elements leave the hit areas and layout unchanged. */
-nav a, #counter { position: relative; }
+/* Inset dividers between navigation controls. */
+nav a, #counter { position: relative; --divider-height: 1.05rem; }
 nav a + a::before,
 #counter::before,
 #counter::after {
@@ -186,17 +185,26 @@ nav a + a::before,
   position: absolute;
   top: 50%;
   width: 1px;
-  height: 1.05rem;
+  height: var(--divider-height);
   transform: translateY(-50%);
   background: linear-gradient(transparent, rgba(24,25,23,.19) 28%, rgba(24,25,23,.19) 72%, transparent);
   box-shadow: 1px 0 3px rgba(24,25,23,.085);
   pointer-events: none;
 }
-nav a + a::before { left: calc(var(--nav-gap) / -2); }
+nav a + a::before {
+  left: calc(var(--nav-gap) / -2);
+  height: calc(var(--divider-height) * 2.8);
+}
 #counter::before { left: calc(var(--controls-gap) / -2); }
 #counter::after { right: calc(var(--controls-gap) / -2); }
 @media(max-width:780px) {
-  nav a + a::before, #counter::before, #counter::after { height: .85rem; }
+  nav a, #counter { --divider-height: .85rem; }
+  /* Leave room for the taller dividers inside the scrolling navigation. */
+  nav { padding-block: .25rem; margin-block: -.25rem; }
+  /* Share free space evenly on each side of a divider. */
+  nav a { flex-grow: 1; justify-content: center; }
+  nav a:first-child { flex-grow: .5; justify-content: flex-start; }
+  nav a:last-child { flex-grow: .5; justify-content: flex-end; }
 }
 @media print {
   nav a + a::before, #counter::before, #counter::after { display: none; }
