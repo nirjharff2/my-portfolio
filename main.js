@@ -37,6 +37,8 @@ const deck=document.querySelector("#deck");
 const controls=document.querySelector("#page-controls");
 const previous=document.querySelector("#previous");
 const next=document.querySelector("#next");
+const edgePrevious=document.querySelector("#edge-previous");
+const edgeNext=document.querySelector("#edge-next");
 const counter=document.querySelector("#counter");
 const navLinks=[...document.querySelectorAll("nav a[href^='#']")];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,8 +62,9 @@ function stopMotion(){
   for(const page of pages) page.classList.remove("transitioning");
 }
 function syncControls(){
-  previous.disabled=current===0;
+  previous.disabled=edgePrevious.disabled=current===0;
   const last=current===pages.length-1;
+  edgeNext.disabled=last;
   next.querySelector("span").textContent=last?"Start again":"Next page";
   next.setAttribute("aria-label",last?"Return to first page":"Next page: "+pages[current+1].dataset.label);
   counter.textContent=String(current+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0");
@@ -129,8 +132,8 @@ document.documentElement.classList.add("deck-ready");
 controls.hidden=false;
 const initial=route(location.hash);
 show(initial.index,{animate:false,target:initial.target});
-previous.addEventListener("click",()=>navigate(current-1,null,false));
-next.addEventListener("click",()=>navigate((current+1)%pages.length,null,false));
+for(const button of [previous,edgePrevious])button.addEventListener("click",()=>navigate(current-1,null,false));
+for(const button of [next,edgeNext])button.addEventListener("click",()=>navigate((current+1)%pages.length,null,false));
 document.addEventListener("click",event=>{
   const link=event.target.closest("a[href^='#']");
   if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -146,7 +149,7 @@ window.addEventListener("popstate",onHistory);
 window.addEventListener("hashchange",onHistory);
 document.addEventListener("keydown",event=>{
   if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
-  if(event.target.closest("input,textarea,select,button,summary,[contenteditable]"))return;
+  if(event.target.closest("input,textarea,select,button:not(.edge),summary,[contenteditable]"))return;
   if(event.key==="ArrowLeft"&&current>0){event.preventDefault();navigate(current-1);}
   if(event.key==="ArrowRight"&&current<pages.length-1){event.preventDefault();navigate(current+1);}
 });

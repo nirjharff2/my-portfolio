@@ -27,8 +27,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/nd.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=8" />
-    <script defer src="main.js?v=7"></script>
+    <link rel="stylesheet" href="style.css?v=9" />
+    <script defer src="main.js?v=9"></script>
   </head>
   <body id="home">
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,6 +38,12 @@
         <path d="m3 6 9 7 9-7" />
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></symbol>
+      <linearGradient id="chevron-light" x2="0" y2="1">
+        <stop stop-color="#5277ee" />
+        <stop offset=".5" stop-color="#264fd2" />
+        <stop offset="1" stop-color="#1234a6" />
+      </linearGradient>
+      <path id="chevron" d="M4 4 20 22 4 40" />
     </svg>
     <a class="skip" href="#about">Skip to content</a>
     <header>
@@ -270,10 +276,6 @@
             <summary>More projects</summary>
             <ul>
               <li>
-                <a href="https://github.com/nirjharff2/Compiler-design">Bangla compiler</a> using Flex, Bison
-                and LLVM
-              </li>
-              <li>
                 <a href="https://github.com/nirjharff2/distributed-contest-management-system"
                   >Distributed contest system</a
                 >
@@ -392,6 +394,12 @@
           </ul>
         </div>
       </section>
+      <button class="edge" id="edge-previous" type="button" aria-label="Previous section" aria-controls="deck">
+        <svg aria-hidden="true" viewBox="0 0 24 44"><use href="#chevron" /></svg>
+      </button>
+      <button class="edge" id="edge-next" type="button" aria-label="Next section" aria-controls="deck">
+        <svg aria-hidden="true" viewBox="0 0 24 44"><use href="#chevron" /></svg>
+      </button>
     </main>
     <footer class="footer">
       <span class="copyright">© 2026 Nirjhar Das</span>
