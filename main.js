@@ -143,6 +143,38 @@ const initial=route(location.hash);
 show(initial.index,{animate:false,target:initial.target});
 for(const button of [previous,edgePrevious])button.addEventListener("click",()=>navigate(current-1,null,false));
 for(const button of [next,edgeNext])button.addEventListener("click",()=>navigate((current+1)%pages.length,null,false));
+
+// Track one finger over the content. Leave scrolling, zooming and taps to the browser.
+const deck=document.querySelector("#deck");
+let swipe=null;
+function cancelSwipe(){swipe=null;}
+deck.addEventListener("touchstart",event=>{
+  if(event.touches.length!==1||window.visualViewport?.scale>1)return cancelSwipe();
+  const {clientX:x,clientY:y}=event.touches[0];
+  swipe={x,y,index:current};
+},{passive:true});
+deck.addEventListener("touchmove",event=>{
+  if(!swipe)return;
+  if(event.touches.length!==1)return cancelSwipe();
+  const touch=event.touches[0];
+  const dy=Math.abs(touch.clientY-swipe.y);
+  if(dy>10&&dy>=Math.abs(touch.clientX-swipe.x))cancelSwipe();
+},{passive:true});
+deck.addEventListener("touchcancel",cancelSwipe,{passive:true});
+deck.addEventListener("contextmenu",cancelSwipe);
+deck.addEventListener("touchend",event=>{
+  const start=swipe;
+  cancelSwipe();
+  if(!start||event.touches.length||start.index!==current||window.visualViewport?.scale>1)return;
+  const touch=event.changedTouches[0];
+  const dx=touch.clientX-start.x,dy=touch.clientY-start.y;
+  const threshold=Math.min(80,Math.max(40,deck.clientWidth*.12));
+  if(Math.abs(dx)<threshold||Math.abs(dx)<1.5*Math.abs(dy))return;
+  // A swipe starting on a link or button must not also trigger a tap.
+  if(event.cancelable)event.preventDefault();
+  navigate(current+(dx<0?1:-1),null,false);
+},{passive:false});
+
 document.addEventListener("click",event=>{
   const link=event.target.closest("a[href^='#']");
   if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
